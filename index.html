@@ -1,0 +1,2315 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      BARAYA Pariwisata &amp; Charter — Perjalanan Berkelas &amp; Terpercaya
+    </title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Poppins -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome untuk Ikon -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              heading: ["Poppins", "sans-serif"],
+            },
+            colors: {
+              brand: {
+                purple: "#8E1D6D",
+                darkPurple: "#581243",
+                lightPurple: "#F9EFF6",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* Kustomisasi Scrollbar halus */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #8e1d6d;
+        border-radius: 4px;
+      }
+      .card-gradient-overlay {
+        background: linear-gradient(
+          to top,
+          rgba(92, 16, 70, 0.9) 0%,
+          rgba(142, 29, 109, 0.35) 50%,
+          rgba(0, 0, 0, 0.1) 100%
+        );
+      }
+      .hero-overlay {
+        background: linear-gradient(
+          135deg,
+          rgba(45, 25, 65, 0.72) 0%,
+          rgba(110, 28, 86, 0.55) 100%
+        );
+      }
+    </style>
+    <!-- Font Mewah & Segar: Playfair Display + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+      .font-luxury {
+        font-family: "Playfair Display", serif;
+      }
+    </style>
+  </head>
+  <body class="bg-white text-gray-800 font-sans antialiased overflow-x-hidden">
+    <!-- =====================================================================
+         BAGIAN 1: HEADER & HERO SECTION
+         (Cara ganti background utama: ubah link pada style="background-image: url('...')")
+    ====================================================================== -->
+    <header
+      class="relative bg-cover bg-center pb-28 md:pb-36"
+      style="background-image: url(&quot;images/head11.jpg&quot;)"
+    >
+      <!-- Overlay Gelap/Ungu Transparan -->
+      <div class="absolute inset-0 hero-overlay"></div>
+
+      <!-- Navbar -->
+      <nav
+        class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-4 flex items-center justify-between"
+      >
+        <!-- Logo -->
+        <a href="#" class="flex items-center">
+          <img
+            src="images/LGBRY.png"
+            alt="Logo Baraya"
+            class="h-10 sm:h-12 w-auto object-contain"
+          />
+        </a>
+
+        <!-- Menu Desktop -->
+        <ul
+          class="hidden md:flex items-center gap-8 text-sm font-medium text-white"
+        >
+          <li>
+            <a href="#" class="text-pink-300 border-b-2 border-pink-400 pb-1"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a href="#hot-deals" class="hover:text-pink-200 transition"
+              >Sewa Armada</a
+            >
+          </li>
+          <li>
+            <a href="#top-destination" class="hover:text-pink-200 transition"
+              >Paket Tour</a
+            >
+          </li>
+          <li>
+            <a href="#responsibilities" class="hover:text-pink-200 transition"
+              >Travel</a
+            >
+          </li>
+        </ul>
+
+        <!-- Tombol Hamburger Mobile -->
+        <button
+          id="mobile-menu-btn"
+          class="md:hidden text-white bg-brand-purple/80 p-2.5 rounded-lg focus:outline-none"
+        >
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </nav>
+
+      <!-- Mobile Menu Modern (Mengambang di Sebelah Kanan) -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden absolute right-4 top-20 z-50 w-64 bg-white/95 backdrop-blur-md rounded-[28px] shadow-[0_20px_50px_rgba(18,7,31,0.32)] border border-purple-950/10 p-3 text-gray-800 transition-all duration-300"
+      >
+        <!-- Header Brand di Dalam Menu -->
+        <div
+          class="flex items-center gap-3 px-3 py-2.5 mb-2 border-b border-gray-100"
+        >
+          <div
+            class="w-9 h-9 rounded-full bg-gradient-to-br from-[#2c114d] to-[#0f0518] text-white flex items-center justify-center shadow-sm shrink-0"
+          >
+            <i class="fa-solid fa-bus-simple text-sm"></i>
+          </div>
+          <div class="leading-tight overflow-hidden">
+            <p class="font-extrabold text-sm text-gray-900 truncate">BARAYA</p>
+            <p class="text-[11px] text-gray-400 font-medium truncate">
+              @barayapariwisata
+            </p>
+          </div>
+        </div>
+
+        <!-- Daftar Menu dengan Ikon & Kapsul Aktif -->
+        <div class="space-y-1">
+          <a
+            href="#"
+            onclick="pilihMenuMobile(this)"
+            class="nav-mobile-item flex items-center gap-3 px-3.5 py-2.5 rounded-2xl font-bold text-sm text-white bg-gradient-to-r from-[#2c114d] via-[#19082e] to-[#0a0312] shadow-md transition-all duration-200"
+          >
+            <i class="fa-solid fa-house w-4 text-center"></i>
+            <span>Home</span>
+          </a>
+
+          <a
+            href="#booking-reguler"
+            onclick="pilihMenuMobile(this)"
+            class="nav-mobile-item flex items-center gap-3 px-3.5 py-2.5 rounded-2xl font-semibold text-sm text-gray-700 hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 hover:text-[#2c114d] transition-all duration-200"
+          >
+            <i class="fa-solid fa-van-shuttle w-4 text-center"></i>
+            <span>Sewa Armada</span>
+          </a>
+
+          <a
+            href="#hot-deals"
+            onclick="pilihMenuMobile(this)"
+            class="nav-mobile-item flex items-center gap-3 px-3.5 py-2.5 rounded-2xl font-semibold text-sm text-gray-700 hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 hover:text-[#2c114d] transition-all duration-200"
+          >
+            <i class="fa-solid fa-suitcase-rolling w-4 text-center"></i>
+            <span>Paket Tour</span>
+          </a>
+
+          <a
+            href="#top-destination"
+            onclick="pilihMenuMobile(this)"
+            class="nav-mobile-item flex items-center gap-3 px-3.5 py-2.5 rounded-2xl font-semibold text-sm text-gray-700 hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 hover:text-[#2c114d] transition-all duration-200"
+          >
+            <i class="fa-solid fa-map-location-dot w-4 text-center"></i>
+            <span>Travel</span>
+          </a>
+        </div>
+
+        <!-- Garis Pemisah & Menu Bawah -->
+        <div class="mt-2 pt-2 border-t border-gray-100 space-y-1">
+          <a
+            href="#responsibilities"
+            onclick="pilihMenuMobile(this)"
+            class="nav-mobile-item flex items-center gap-3 px-3.5 py-2 rounded-2xl font-medium text-xs text-gray-500 hover:bg-gray-100 hover:text-gray-900 transition"
+          >
+            <i class="fa-solid fa-shield-halved w-4 text-center"></i>
+            <span>Layanan & Jaminan</span>
+          </a>
+
+          <button
+            type="button"
+            onclick="hubungiAdminCek()"
+            class="w-full flex items-center gap-3 px-3.5 py-2 rounded-2xl font-semibold text-xs text-rose-600 hover:bg-rose-50 transition"
+          >
+            <i class="fa-brands fa-whatsapp w-4 text-center text-sm"></i>
+            <span>Hubungi Admin</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Konten Hero -->
+      <div
+        class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 md:pt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+      >
+        <!-- Teks Kiri -->
+        <div class="lg:col-span-6 text-white text-center lg:text-left">
+          <span
+            class="inline-block px-3.5 py-1 mb-3 rounded-full text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-purple-200 bg-white/10 border border-white/20 backdrop-blur-md"
+          >
+            BARAYA PARIWISATA &amp; CHARTER
+          </span>
+
+          <h1
+            class="font-luxury text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight drop-shadow-md"
+          >
+            Perjalanan Berkelas,<br />
+            <span class="italic font-semibold text-purple-200"
+              >Kenyamanan Tanpa Batas</span
+            >
+          </h1>
+
+          <p
+            class="mt-4 text-xs sm:text-base text-white/90 font-normal max-w-lg mx-auto lg:mx-0 leading-relaxed"
+          >
+            Layanan sewa armada wisata eksklusif dan perjalanan reguler
+            terpercaya dengan standar kenyamanan terbaik di setiap rute Anda.
+          </p>
+          <div class="mt-6">
+            <a
+              href="#hot-deals"
+              class="inline-block border border-white/80 hover:bg-white hover:text-brand-purple text-white text-xs sm:text-sm font-medium px-8 py-2.5 rounded-full transition duration-300 shadow-lg"
+            >
+              Booking sekarang
+            </a>
+          </div>
+        </div>
+
+        <!-- 3 Kartu Gambar Bertingkat di Kanan (Persis seperti desain) -->
+        <div
+          class="lg:col-span-6 relative h-64 sm:h-80 flex items-center justify-center mt-2 [perspective:1200px]"
+        >
+          <!-- Kartu 0: BALI -->
+          <div
+            id="heroCard0"
+            onclick="tukarPosisiKartu(0)"
+            class="kartu-hero-3d absolute w-40 sm:w-48 h-56 sm:h-72 rounded-3xl overflow-hidden border border-white/40 bg-white/10 backdrop-blur-md shadow-[0_15px_35px_rgba(0,0,0,0.45)] cursor-pointer select-none"
+            style="transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1)"
+          >
+            <img
+              src="images/wisata1.jpg"
+              alt="Bali"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-white/20"
+            ></div>
+            <div
+              class="badge-favorit hidden absolute top-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[10px] text-white font-medium"
+            >
+              Favorit
+            </div>
+            <div class="absolute bottom-3.5 left-3.5 right-3.5 text-left">
+              <p
+                class="text-white font-extrabold text-sm sm:text-base tracking-wide drop-shadow"
+              >
+                Bali
+              </p>
+              <p class="text-white/80 text-[10px] sm:text-xs leading-snug">
+                Pulau Dewata & pantai eksotis
+              </p>
+            </div>
+          </div>
+
+          <!-- Kartu 1: BANDUNG (Default di Tengah) -->
+          <div
+            id="heroCard1"
+            onclick="tukarPosisiKartu(1)"
+            class="kartu-hero-3d absolute w-40 sm:w-48 h-56 sm:h-72 rounded-3xl overflow-hidden border-2 border-white/60 bg-white/15 backdrop-blur-lg shadow-[0_25px_50px_rgba(15,5,24,0.65)] cursor-pointer select-none"
+            style="transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1)"
+          >
+            <img
+              src="images/WISATA2.jpg"
+              alt="Bandung"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-white/20"
+            ></div>
+            <div
+              class="badge-favorit absolute top-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[10px] text-white font-medium"
+            >
+              Favorit
+            </div>
+            <div class="absolute bottom-3.5 left-3.5 right-3.5 text-left">
+              <p
+                class="text-white font-extrabold text-sm sm:text-base tracking-wide drop-shadow"
+              >
+                Bandung
+              </p>
+              <p class="text-white/80 text-[10px] sm:text-xs leading-snug">
+                Wisata kota sejuk, kuliner & heritage
+              </p>
+            </div>
+          </div>
+
+          <!-- Kartu 2: BROMO -->
+          <div
+            id="heroCard2"
+            onclick="tukarPosisiKartu(2)"
+            class="kartu-hero-3d absolute w-40 sm:w-48 h-56 sm:h-72 rounded-3xl overflow-hidden border border-white/40 bg-white/10 backdrop-blur-md shadow-[0_15px_35px_rgba(0,0,0,0.45)] cursor-pointer select-none"
+            style="transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1)"
+          >
+            <img
+              src="images/WISATA3.jpg"
+              alt="Bromo"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-white/20"
+            ></div>
+            <div
+              class="badge-favorit hidden absolute top-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[10px] text-white font-medium"
+            >
+              Favorit
+            </div>
+            <div class="absolute bottom-3.5 left-3.5 right-3.5 text-left">
+              <p
+                class="text-white font-extrabold text-sm sm:text-base tracking-wide drop-shadow"
+              >
+                Bromo
+              </p>
+              <p class="text-white/80 text-[10px] sm:text-xs leading-snug">
+                Sunrise adventure & lautan pasir
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- =========================================================
+     BAGIAN BOOKING REGULER (NUANSA PUTIH & UNGU GELAP)
+     ========================================================= -->
+    <section
+      id="booking-reguler"
+      class="relative z-30 max-w-xl mx-auto px-4 -mt-6 mb-16"
+    >
+      <div
+        class="bg-white rounded-[36px] shadow-[0_20px_50px_rgba(20,8,36,0.18)] border border-purple-950/10 overflow-hidden pt-4"
+      >
+        <!-- Header Tab Kapsul Mengambang (Pill Style seperti Referensi) -->
+        <div class="px-4 sm:px-6">
+          <div
+            class="grid grid-cols-2 bg-gray-100/90 p-1.5 rounded-full shadow-inner border border-gray-200/60"
+          >
+            <button
+              type="button"
+              id="tabBooking"
+              onclick="switchTabReguler('booking')"
+              class="py-3 px-4 rounded-full font-bold text-xs sm:text-sm text-white bg-gradient-to-b from-[#2c114d] via-[#19082e] to-[#0a0312] shadow-[0_6px_16px_rgba(25,8,46,0.45)] transition-all duration-300"
+            >
+              Booking Reguler
+            </button>
+            <button
+              type="button"
+              id="tabKelola"
+              onclick="switchTabReguler('kelola')"
+              class="py-3 px-4 rounded-full font-semibold text-xs sm:text-sm text-gray-500 hover:text-gray-800 transition-all duration-300"
+            >
+              Cek & Bantuan
+            </button>
+          </div>
+        </div>
+
+        <!-- ISI TAB 1: FORM BOOKING REGULER -->
+        <form
+          id="formBookingReguler"
+          onsubmit="kirimBookingReguler(event)"
+          class="p-5 sm:p-6 space-y-5"
+        >
+          <!-- 1. Layanan Armada -->
+          <div class="relative">
+            <label
+              class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1"
+              >Layanan Armada</label
+            >
+            <div
+              onclick="toggleDropdown('dropdownArmada')"
+              class="flex items-center justify-between border-b-2 border-[#260e42] pb-2.5 cursor-pointer"
+            >
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-van-shuttle text-[#2b104b] text-lg"></i>
+                <span
+                  id="selectedArmada"
+                  class="font-bold text-gray-900 text-sm sm:text-base"
+                  >Hiace</span
+                >
+              </div>
+              <i class="fa-solid fa-chevron-down text-xs text-gray-400"></i>
+            </div>
+            <div
+              id="dropdownArmada"
+              class="hidden absolute left-0 right-0 mt-1 bg-white rounded-xl shadow-xl border border-gray-100 z-40 overflow-hidden"
+            >
+              <div
+                onclick="pilihArmada('Hiace')"
+                class="px-4 py-3 hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 cursor-pointer font-medium text-gray-800 border-b border-gray-50"
+              >
+                Hiace
+              </div>
+              <div
+                onclick="pilihArmada('Medium Bus')"
+                class="px-4 py-3 hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 cursor-pointer font-medium text-gray-800 border-b border-gray-50"
+              >
+                Medium Bus
+              </div>
+              <div
+                onclick="pilihArmada('Big Bus')"
+                class="px-4 py-3 hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 cursor-pointer font-medium text-gray-800"
+              >
+                Big Bus
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Kota Keberangkatan & Kota Tujuan + Tombol Tukar -->
+          <div
+            class="relative bg-gray-50/80 p-4 rounded-2xl border border-gray-100 space-y-4"
+          >
+            <div class="relative">
+              <label
+                class="block text-[11px] font-semibold text-gray-400 mb-0.5"
+                >Keberangkatan</label
+              >
+              <div
+                onclick="bukaDropdownKota('asal')"
+                class="flex items-center gap-3 border-b border-gray-300 pb-2 cursor-pointer pr-10"
+              >
+                <i class="fa-solid fa-arrow-right text-[#2b104b]"></i>
+                <span
+                  id="textKotaAsal"
+                  class="font-bold text-gray-900 text-sm sm:text-base"
+                  >Bandung</span
+                >
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="tukarKota()"
+              title="Tukar Kota"
+              class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-gradient-to-br from-[#2b104b] to-[#11061e] text-white shadow-md flex items-center justify-center hover:scale-105 active:scale-95 transition z-10"
+            >
+              <i
+                class="fa-solid fa-arrow-right-arrow-left rotate-90 text-xs"
+              ></i>
+            </button>
+
+            <div class="relative">
+              <label
+                class="block text-[11px] font-semibold text-gray-400 mb-0.5"
+                >Tujuan</label
+              >
+              <div
+                onclick="bukaDropdownKota('tujuan')"
+                class="flex items-center gap-3 border-b border-gray-300 pb-2 cursor-pointer pr-10"
+              >
+                <i class="fa-solid fa-location-dot text-[#2b104b]"></i>
+                <span
+                  id="textKotaTujuan"
+                  class="font-bold text-gray-900 text-sm sm:text-base"
+                  >Jakarta</span
+                >
+              </div>
+            </div>
+
+            <div
+              id="dropdownKotaModal"
+              class="hidden absolute left-0 right-0 top-2 bg-white rounded-2xl shadow-2xl border border-purple-200 z-50 p-3"
+            >
+              <div
+                class="flex items-center gap-2 border border-gray-300 rounded-xl px-3 py-2 mb-2 focus-within:border-[#2b104b]"
+              >
+                <i
+                  class="fa-solid fa-magnifying-glass text-gray-400 text-sm"
+                ></i>
+                <input
+                  type="text"
+                  id="inputSearchKota"
+                  oninput="filterDaftarKota()"
+                  placeholder="Cari kota..."
+                  class="w-full text-sm outline-none text-gray-800"
+                />
+                <button
+                  type="button"
+                  onclick="tutupSemuaDropdown()"
+                  class="text-gray-400 hover:text-gray-700 text-xs font-bold px-1"
+                >
+                  ✕
+                </button>
+              </div>
+              <ul
+                id="listKotaContainer"
+                class="max-h-52 overflow-y-auto divide-y divide-gray-100 text-sm font-medium text-gray-800"
+              ></ul>
+            </div>
+          </div>
+
+          <!-- 3. Tanggal & Waktu Keberangkatan -->
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-gray-500 mb-1.5"
+                >Tanggal Keberangkatan</label
+              >
+              <div class="grid grid-cols-2 gap-3">
+                <div
+                  onclick="bukaKalender('berangkat')"
+                  class="flex items-center gap-2.5 border-b-2 border-[#260e42] pb-2 cursor-pointer"
+                >
+                  <i class="fa-regular fa-calendar-check text-[#2b104b]"></i>
+                  <span
+                    id="displayTglBerangkat"
+                    class="font-bold text-gray-900 text-xs sm:text-sm"
+                    >22 Des 2026</span
+                  >
+                </div>
+
+                <div class="relative">
+                  <div
+                    onclick="toggleDropdown('dropdownWaktuBerangkat')"
+                    class="flex items-center gap-2.5 border-b-2 border-[#260e42] pb-2 cursor-pointer"
+                  >
+                    <i class="fa-regular fa-clock text-[#2b104b]"></i>
+                    <span
+                      id="displayWaktuBerangkat"
+                      class="font-bold text-gray-900 text-xs sm:text-sm"
+                      >Anytime</span
+                    >
+                  </div>
+                  <div
+                    id="dropdownWaktuBerangkat"
+                    class="hidden absolute right-0 left-0 mt-1 bg-white rounded-xl shadow-xl border border-gray-200 z-40 p-2 space-y-1"
+                  >
+                    <div
+                      onclick="pilihWaktu('berangkat', 'Anytime')"
+                      class="px-3 py-2 rounded-lg hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 text-xs font-semibold cursor-pointer"
+                    >
+                      Anytime (Bebas)
+                    </div>
+                    <div
+                      onclick="pilihWaktu('berangkat', '00.00 - 06.00')"
+                      class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 text-xs font-medium cursor-pointer"
+                    >
+                      <span
+                        class="w-3.5 h-3.5 border-2 border-[#2b104b] rounded-sm inline-block"
+                      ></span>
+                      00.00 - 06.00
+                    </div>
+                    <div
+                      onclick="pilihWaktu('berangkat', '06.00 - 12.00')"
+                      class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 text-xs font-medium cursor-pointer"
+                    >
+                      <span
+                        class="w-3.5 h-3.5 border-2 border-[#2b104b] rounded-sm inline-block"
+                      ></span>
+                      06.00 - 12.00
+                    </div>
+                    <div
+                      onclick="pilihWaktu('berangkat', '12.00 - 18.00')"
+                      class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 text-xs font-medium cursor-pointer"
+                    >
+                      <span
+                        class="w-3.5 h-3.5 border-2 border-[#2b104b] rounded-sm inline-block"
+                      ></span>
+                      12.00 - 18.00
+                    </div>
+                    <div
+                      onclick="pilihWaktu('berangkat', '18.00 - 24.00')"
+                      class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 text-xs font-medium cursor-pointer"
+                    >
+                      <span
+                        class="w-3.5 h-3.5 border-2 border-[#2b104b] rounded-sm inline-block"
+                      ></span>
+                      18.00 - 24.00
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Baris Tanggal & Waktu Kembali -->
+            <div id="boxTanggalKembali" class="hidden pt-1">
+              <label class="block text-xs font-semibold text-gray-500 mb-1.5"
+                >Tanggal Kembali (Pulang)</label
+              >
+              <div class="grid grid-cols-2 gap-3">
+                <div
+                  onclick="bukaKalender('kembali')"
+                  class="flex items-center gap-2.5 border-b-2 border-[#260e42] pb-2 cursor-pointer"
+                >
+                  <i class="fa-regular fa-calendar-minus text-[#2b104b]"></i>
+                  <span
+                    id="displayTglKembali"
+                    class="font-bold text-gray-900 text-xs sm:text-sm"
+                    >Pilih Tanggal</span
+                  >
+                </div>
+
+                <div class="relative">
+                  <div
+                    onclick="toggleDropdown('dropdownWaktuKembali')"
+                    class="flex items-center gap-2.5 border-b-2 border-[#260e42] pb-2 cursor-pointer"
+                  >
+                    <i class="fa-regular fa-clock text-[#2b104b]"></i>
+                    <span
+                      id="displayWaktuKembali"
+                      class="font-bold text-gray-900 text-xs sm:text-sm"
+                      >Anytime</span
+                    >
+                  </div>
+                  <div
+                    id="dropdownWaktuKembali"
+                    class="hidden absolute right-0 left-0 mt-1 bg-white rounded-xl shadow-xl border border-gray-200 z-40 p-2 space-y-1"
+                  >
+                    <div
+                      onclick="pilihWaktu('kembali', 'Anytime')"
+                      class="px-3 py-2 rounded-lg hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 text-xs font-semibold cursor-pointer"
+                    >
+                      Anytime (Bebas)
+                    </div>
+                    <div
+                      onclick="pilihWaktu('kembali', '00.00 - 06.00')"
+                      class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 text-xs font-medium cursor-pointer"
+                    >
+                      <span
+                        class="w-3.5 h-3.5 border-2 border-[#2b104b] rounded-sm inline-block"
+                      ></span>
+                      00.00 - 06.00
+                    </div>
+                    <div
+                      onclick="pilihWaktu('kembali', '06.00 - 12.00')"
+                      class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 text-xs font-medium cursor-pointer"
+                    >
+                      <span
+                        class="w-3.5 h-3.5 border-2 border-[#2b104b] rounded-sm inline-block"
+                      ></span>
+                      06.00 - 12.00
+                    </div>
+                    <div
+                      onclick="pilihWaktu('kembali', '12.00 - 18.00')"
+                      class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 text-xs font-medium cursor-pointer"
+                    >
+                      <span
+                        class="w-3.5 h-3.5 border-2 border-[#2b104b] rounded-sm inline-block"
+                      ></span>
+                      12.00 - 18.00
+                    </div>
+                    <div
+                      onclick="pilihWaktu('kembali', '18.00 - 24.00')"
+                      class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 text-xs font-medium cursor-pointer"
+                    >
+                      <span
+                        class="w-3.5 h-3.5 border-2 border-[#2b104b] rounded-sm inline-block"
+                      ></span>
+                      18.00 - 24.00
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Switch Pulang Pergi -->
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-sm font-semibold text-gray-700"
+                >Pulang Pergi</span
+              >
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input
+                  type="checkbox"
+                  id="togglePulangPergi"
+                  onchange="cekPulangPergi()"
+                  class="sr-only peer"
+                />
+                <div
+                  class="w-12 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-6 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#2b104b]"
+                ></div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 5. Jumlah Penumpang (Maksimal 7 Orang) -->
+          <div class="relative">
+            <label class="block text-xs font-semibold text-gray-500 mb-1"
+              >Jumlah penumpang*</label
+            >
+            <div
+              onclick="toggleDropdown('dropdownPenumpang')"
+              class="flex items-center justify-between border-b-2 border-[#260e42] pb-2.5 cursor-pointer"
+            >
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-user-group text-[#2b104b]"></i>
+                <span
+                  id="displayPenumpang"
+                  class="font-bold text-gray-900 text-sm sm:text-base"
+                  >1 Orang</span
+                >
+              </div>
+              <i class="fa-solid fa-chevron-down text-xs text-gray-400"></i>
+            </div>
+            <div
+              id="dropdownPenumpang"
+              class="hidden absolute left-0 right-0 mt-1 bg-white rounded-xl shadow-xl border border-gray-100 z-40 max-h-48 overflow-y-auto divide-y divide-gray-50"
+            >
+              <div
+                onclick="pilihPenumpang(1)"
+                class="px-4 py-2.5 hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 cursor-pointer font-semibold text-gray-800"
+              >
+                1 Orang
+              </div>
+              <div
+                onclick="pilihPenumpang(2)"
+                class="px-4 py-2.5 hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 cursor-pointer font-semibold text-gray-800"
+              >
+                2 Orang
+              </div>
+              <div
+                onclick="pilihPenumpang(3)"
+                class="px-4 py-2.5 hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 cursor-pointer font-semibold text-gray-800"
+              >
+                3 Orang
+              </div>
+              <div
+                onclick="pilihPenumpang(4)"
+                class="px-4 py-2.5 hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 cursor-pointer font-semibold text-gray-800"
+              >
+                4 Orang
+              </div>
+              <div
+                onclick="pilihPenumpang(5)"
+                class="px-4 py-2.5 hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 cursor-pointer font-semibold text-gray-800"
+              >
+                5 Orang
+              </div>
+              <div
+                onclick="pilihPenumpang(6)"
+                class="px-4 py-2.5 hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 cursor-pointer font-semibold text-gray-800"
+              >
+                6 Orang
+              </div>
+              <div
+                onclick="pilihPenumpang(7)"
+                class="px-4 py-2.5 hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 cursor-pointer font-semibold text-gray-800"
+              >
+                7 Orang
+              </div>
+            </div>
+            <p class="text-[11px] text-gray-400 mt-1.5">
+              *Anak-anak di atas usia 4 tahun wajib membeli tiket.
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#2e1052] via-[#1c0933] to-[#0b0314] hover:opacity-95 text-white font-bold text-base shadow-lg shadow-purple-950/30 transition transform active:scale-98"
+          >
+            Booking via WhatsApp
+          </button>
+        </form>
+
+        <!-- ISI TAB 2: CEK & BANTUAN -->
+        <div id="panelKelolaPesanan" class="hidden p-6 text-center space-y-4">
+          <div
+            class="w-12 h-12 rounded-full bg-purple-100 text-[#2b104b] flex items-center justify-center mx-auto text-xl"
+          >
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+          <h4 class="font-bold text-gray-900">Sudah Pernah Booking?</h4>
+          <p class="text-xs text-gray-500 leading-relaxed">
+            Untuk perubahan jadwal, pembatalan, atau cek status keberangkatan
+            reguler, silakan hubungi admin resmi kami.
+          </p>
+          <button
+            type="button"
+            onclick="hubungiAdminCek()"
+            class="w-full py-3 rounded-full bg-gradient-to-r from-[#2e1052] to-[#0f0518] text-white font-bold text-sm shadow"
+          >
+            Hubungi Admin Sekarang
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- POP-UP KALENDER GELAP -->
+    <div
+      id="modalKalender"
+      class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-[#1e1b24] text-white w-full max-w-xs rounded-3xl p-5 shadow-2xl border border-purple-500/20"
+      >
+        <p class="text-xs text-purple-300 font-medium mb-1">Pilih Tanggal</p>
+        <div
+          class="flex items-center justify-between border-b border-white/10 pb-3 mb-4"
+        >
+          <h3
+            id="kalenderHeaderTanggal"
+            class="text-2xl font-bold tracking-tight"
+          >
+            22 Des 2026
+          </h3>
+          <i class="fa-solid fa-pen text-sm text-purple-300"></i>
+        </div>
+        <div class="flex items-center justify-between mb-4">
+          <span
+            id="kalenderBulanTahun"
+            class="text-sm font-semibold text-gray-200"
+            >Desember 2026</span
+          >
+          <div class="flex items-center gap-3">
+            <button
+              type="button"
+              onclick="gantiBulan(-1)"
+              class="w-7 h-7 rounded-full hover:bg-white/10 flex items-center justify-center"
+            >
+              <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <button
+              type="button"
+              onclick="gantiBulan(1)"
+              class="w-7 h-7 rounded-full hover:bg-white/10 flex items-center justify-center"
+            >
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+        <div
+          class="grid grid-cols-7 text-center text-xs font-semibold text-gray-400 mb-2"
+        >
+          <span>M</span><span>S</span><span>S</span><span>R</span><span>K</span
+          ><span>J</span><span>S</span>
+        </div>
+        <div
+          id="kalenderGridTanggal"
+          class="grid grid-cols-7 gap-y-1 text-center text-xs font-medium"
+        ></div>
+        <div
+          class="flex justify-end gap-5 mt-5 pt-2 text-sm font-bold text-purple-300"
+        >
+          <button
+            type="button"
+            onclick="tutupKalender()"
+            class="hover:text-white px-2 py-1"
+          >
+            Batal
+          </button>
+          <button
+            type="button"
+            onclick="konfirmasiTanggal()"
+            class="hover:text-white px-2 py-1"
+          >
+            Oke
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- =====================================================================
+         BAGIAN 2: HOT DEALS (Kotak Putih Melayang di Atas Hero)
+    ====================================================================== -->
+    <!-- =========================================================
+     HOT DEALS / PILIHAN ARMADA (GRID 2x2 IDENTIK MOBILE & PC)
+     ========================================================= -->
+    <section id="hot-deals" class="max-w-4xl mx-auto px-3 sm:px-6 my-14">
+      <div
+        class="bg-white rounded-[32px] shadow-[0_20px_50px_rgba(17,1,12,0.08)] border border-gray-100 px-4 sm:px-8 py-8 sm:py-10"
+      >
+        <!-- Judul Section -->
+        <div class="text-center mb-7 sm:mb-9">
+          <h2
+            class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#3A025B]"
+          >
+            PILIHAN ARMADA
+          </h2>
+          <p class="text-gray-500 text-xs sm:text-sm mt-1">
+            Armada pariwisata nyaman & terawat dengan penawaran terbaik BARAYA
+          </p>
+        </div>
+
+        <!-- GRID 2 KOLOM x 2 BARIS (TERKUNCI SAMA DI HP & PC) -->
+        <div class="grid grid-cols-2 gap-3 sm:gap-6">
+          <!-- KARTU 1: BIG BUS -->
+          <div
+            onclick="
+              openBookingModal(
+                'Big Bus Pariwisata',
+                '45 - 59 Seat • Full AC, WiFi, TV, Karaoke',
+              )
+            "
+            class="group relative aspect-[3/4] rounded-[22px] sm:rounded-[28px] overflow-hidden shadow-lg cursor-pointer bg-gray-900"
+          >
+            <!-- Foto Armada Jernih (Gradasi Sangat Tipis) -->
+            <img
+              src="images/bigbus.jpg"
+              alt="Big Bus Pariwisata"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <!-- Overlay Gelap Sangat Tipis di Atas Saja Agar Teks Terbaca -->
+            <div
+              class="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/15"
+            ></div>
+
+            <!-- Teks Atas (Gaya Referensi) -->
+            <div
+              class="absolute top-3.5 left-3.5 right-3.5 sm:top-6 sm:left-6 sm:right-6 z-10"
+            >
+              <h3
+                class="text-white font-bold text-lg sm:text-3xl tracking-tight leading-none drop-shadow"
+              >
+                Big Bus
+              </h3>
+              <span
+                class="inline-block mt-1.5 sm:mt-2 px-2 py-0.5 rounded-full text-[8px] sm:text-[10px] font-semibold uppercase tracking-wider text-white/95 bg-black/35 backdrop-blur-sm"
+              >
+                45 - 59 Seat • Full Fasilitas
+              </span>
+            </div>
+
+            <!-- Kapsul Putih Mengambang di Bawah (Gaya Referensi) -->
+            <div
+              class="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-4 sm:left-4 sm:right-4 z-10 bg-white/95 backdrop-blur-md rounded-full px-3 py-2 sm:px-5 sm:py-3 flex items-center justify-between shadow-md group-hover:bg-white transition"
+            >
+              <span
+                class="text-[9px] sm:text-xs font-bold uppercase tracking-wider text-gray-500 truncate"
+                >AC • WiFi • TV</span
+              >
+              <span
+                class="text-[10px] sm:text-xs font-extrabold text-[#3A025B] shrink-0 ml-1"
+                >Book now</span
+              >
+            </div>
+          </div>
+
+          <!-- KARTU 2: ISUZU ELF -->
+          <div
+            onclick="
+              openBookingModal(
+                'Isuzu Elf Long',
+                '15 - 19 Seat • Full AC, WiFi, TV',
+              )
+            "
+            class="group relative aspect-[3/4] rounded-[22px] sm:rounded-[28px] overflow-hidden shadow-lg cursor-pointer bg-gray-900"
+          >
+            <img
+              src="images/elfbry.jpg"
+              alt="Isuzu Elf Baraya"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/15"
+            ></div>
+
+            <!-- Teks Atas + Pill Kanan Atas -->
+            <div
+              class="absolute top-3.5 left-3.5 right-3.5 sm:top-6 sm:left-6 sm:right-6 z-10"
+            >
+              <h3
+                class="text-white font-bold text-lg sm:text-3xl tracking-tight leading-none drop-shadow"
+              >
+                Isuzu Elf
+              </h3>
+              <div
+                class="flex items-center justify-between gap-1 mt-1.5 sm:mt-2"
+              >
+                <span
+                  class="inline-block px-2 py-0.5 rounded-full text-[8px] sm:text-[10px] font-semibold uppercase tracking-wider text-white/95 bg-black/35 backdrop-blur-sm"
+                >
+                  15 - 19 Seat
+                </span>
+                <span
+                  class="inline-block px-2 py-0.5 rounded-full text-[8px] sm:text-[10px] font-bold uppercase tracking-wider text-white bg-[#220135]/90 shadow"
+                >
+                  FAVORIT
+                </span>
+              </div>
+            </div>
+
+            <!-- Kapsul Putih Mengambang di Bawah -->
+            <div
+              class="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-4 sm:left-4 sm:right-4 z-10 bg-white/95 backdrop-blur-md rounded-full px-3 py-2 sm:px-5 sm:py-3 flex items-center justify-between shadow-md group-hover:bg-white transition"
+            >
+              <span
+                class="text-[9px] sm:text-xs font-bold uppercase tracking-wider text-gray-500 truncate"
+                >AC • WiFi • TV</span
+              >
+              <span
+                class="text-[10px] sm:text-xs font-extrabold text-[#3A025B] shrink-0 ml-1"
+                >Book now</span
+              >
+            </div>
+          </div>
+
+          <!-- KARTU 3: TOYOTA HIACE -->
+          <div
+            onclick="
+              openBookingModal(
+                'Toyota Hiace',
+                '11 - 14 Seat • Captain Seat / Commuter',
+              )
+            "
+            class="group relative aspect-[3/4] rounded-[22px] sm:rounded-[28px] overflow-hidden shadow-lg cursor-pointer bg-gray-900"
+          >
+            <img
+              src="images/h3.jpg"
+              alt="Toyota Hiace"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/15"
+            ></div>
+
+            <!-- Teks Atas + Pill Kanan Atas -->
+            <div
+              class="absolute top-3.5 left-3.5 right-3.5 sm:top-6 sm:left-6 sm:right-6 z-10"
+            >
+              <h3
+                class="text-white font-bold text-lg sm:text-3xl tracking-tight leading-none drop-shadow"
+              >
+                Hiace
+              </h3>
+              <div
+                class="flex items-center justify-between gap-1 mt-1.5 sm:mt-2"
+              >
+                <span
+                  class="inline-block px-2 py-0.5 rounded-full text-[8px] sm:text-[10px] font-semibold uppercase tracking-wider text-white/95 bg-black/35 backdrop-blur-sm"
+                >
+                  11 - 14 Seat
+                </span>
+                <span
+                  class="inline-block px-2 py-0.5 rounded-full text-[8px] sm:text-[10px] font-bold uppercase tracking-wider text-white bg-[#220135]/90 shadow"
+                >
+                  BEST RATED
+                </span>
+              </div>
+            </div>
+
+            <!-- Kapsul Putih Mengambang di Bawah -->
+            <div
+              class="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-4 sm:left-4 sm:right-4 z-10 bg-white/95 backdrop-blur-md rounded-full px-3 py-2 sm:px-5 sm:py-3 flex items-center justify-between shadow-md group-hover:bg-white transition"
+            >
+              <span
+                class="text-[9px] sm:text-xs font-bold uppercase tracking-wider text-gray-500 truncate"
+                >AC • WiFi • TV</span
+              >
+              <span
+                class="text-[10px] sm:text-xs font-extrabold text-[#3A025B] shrink-0 ml-1"
+                >Book now</span
+              >
+            </div>
+          </div>
+
+          <!-- KARTU 4: MEDIUM BUS -->
+          <div
+            onclick="
+              openBookingModal(
+                'Medium Bus Pariwisata',
+                '31 - 35 Seat • Full AC, WiFi, TV',
+              )
+            "
+            class="group relative aspect-[3/4] rounded-[22px] sm:rounded-[28px] overflow-hidden shadow-lg cursor-pointer bg-gray-900"
+          >
+            <img
+              src="images/mdbs.jpg"
+              alt="Medium Bus Baraya"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/15"
+            ></div>
+
+            <!-- Teks Atas -->
+            <div
+              class="absolute top-3.5 left-3.5 right-3.5 sm:top-6 sm:left-6 sm:right-6 z-10"
+            >
+              <h3
+                class="text-white font-bold text-lg sm:text-3xl tracking-tight leading-none drop-shadow"
+              >
+                Medium Bus
+              </h3>
+              <span
+                class="inline-block mt-1.5 sm:mt-2 px-2 py-0.5 rounded-full text-[8px] sm:text-[10px] font-semibold uppercase tracking-wider text-white/95 bg-black/35 backdrop-blur-sm"
+              >
+                31 - 35 Seat • Rombongan
+              </span>
+            </div>
+
+            <!-- Kapsul Putih Mengambang di Bawah -->
+            <div
+              class="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-4 sm:left-4 sm:right-4 z-10 bg-white/95 backdrop-blur-md rounded-full px-3 py-2 sm:px-5 sm:py-3 flex items-center justify-between shadow-md group-hover:bg-white transition"
+            >
+              <span
+                class="text-[9px] sm:text-xs font-bold uppercase tracking-wider text-gray-500 truncate"
+                >AC • WiFi • TV</span
+              >
+              <span
+                class="text-[10px] sm:text-xs font-extrabold text-[#3A025B] shrink-0 ml-1"
+                >Book now</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAGIAN 3: TOP DESTINATION (Bento Grid 4 Kolom Seperti Gambar)
+    ====================================================================== -->
+    <section
+      id="top-destination"
+      class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-12"
+    >
+      <div class="text-center mb-8">
+        <div class="text-center mb-8 sm:mb-10">
+          <span
+            class="inline-block px-3 py-1 mb-2 rounded-full text-[10px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-[#520380] bg-purple-100/80"
+          >
+            RUTE &amp; WISATA PILIHAN
+          </span>
+          <h2
+            class="font-luxury text-2xl sm:text-4xl font-bold text-[#220135] tracking-tight"
+          >
+            Destinasi Wisata
+            <span class="italic text-[#520380]">Terpopuler</span>
+          </h2>
+          <p class="text-gray-500 text-xs sm:text-sm mt-2 max-w-md mx-auto">
+            Jelajahi berbagai destinasi favorit di Nusantara dengan kenyamanan
+            armada pariwisata terbaik dari BARAYA
+          </p>
+        </div>
+      </div>
+
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Kolom 1: PAKISTAN (Tinggi Penuh) -->
+        <div
+          onclick="openBookingModal('Paket Wisata BALI', 'Rp 12.000.000')"
+          class="cursor-pointer group relative h-80 sm:h-96 rounded-2xl overflow-hidden shadow-md"
+        >
+          <img
+            src="images/jogja.jpg"
+            alt="BALI"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+          />
+          <div
+            class="absolute inset-0 card-gradient-overlay flex flex-col justify-end p-5 text-center text-white"
+          >
+            <h3
+              class="font-luxury text-lg sm:text-xl font-bold text-white tracking-wide"
+            >
+              BALI
+            </h3>
+            <p class="text-xs font-semibold text-pink-200 mb-2">
+              Pura Lempuyang
+            </p>
+            <p class="text-[10px] text-gray-200 leading-relaxed line-clamp-4">
+              Pura Penataran Agung Lempuyang menjadi gerbang utama dengan candi
+              terbelah ikonik berlatar Gunung Agung,puncak tertinggi sebagai
+              bagian dari Sad Kahyangan Jagad dan Pura Lempuyang Madya
+              menawarkan jalur pendakian hutan yang lebih tenang di lereng
+              tengah.
+            </p>
+          </div>
+        </div>
+
+        <!-- Kolom 2: INDIA & ITALY (Bertumpuk 2 Kartu) -->
+        <div class="flex flex-col gap-4 h-80 sm:h-96">
+          <!-- Atas: INDIA -->
+          <div
+            onclick="openBookingModal('Paket Wisata JOGJA', 'Rp 9.800.000')"
+            class="cursor-pointer group relative flex-1 rounded-2xl overflow-hidden shadow-md"
+          >
+            <img
+              src="images/jgj1.jpg"
+              alt="JOGJA"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div
+              class="absolute inset-0 card-gradient-overlay flex flex-col justify-end p-4 text-white"
+            >
+              <h3
+                class="font-luxury text-lg sm:text-xl font-bold text-white tracking-wide"
+              >
+                JOGJA
+              </h3>
+              <p class="text-xs text-gray-200">Candi Prambanan</p>
+            </div>
+          </div>
+          <!-- Bawah: ITALY -->
+          <div
+            onclick="
+              openBookingModal('Paket Wisata Borobudur', 'Rp 21.000.000')
+            "
+            class="cursor-pointer group relative flex-1 rounded-2xl overflow-hidden shadow-md"
+          >
+            <img
+              src="images/BDR.jpg"
+              alt="Italy Colosseum"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div
+              class="absolute inset-0 card-gradient-overlay flex flex-col justify-end p-4 text-white"
+            >
+              <h3
+                class="font-luxury text-lg sm:text-xl font-bold text-white tracking-wide"
+              >
+                BOROBUDUR
+              </h3>
+              <p class="text-xs text-gray-200">Magelang</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom 3: FRANCE (Tinggi Penuh) -->
+        <div
+          onclick="openBookingModal('Paket Wisata Raja Ampat', 'Rp 23.500.000')"
+          class="cursor-pointer group relative h-80 sm:h-96 rounded-2xl overflow-hidden shadow-md"
+        >
+          <img
+            src="images/rjp.jpg"
+            alt="RAJA AMPAT"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+          />
+          <div
+            class="absolute inset-0 card-gradient-overlay flex flex-col justify-end p-4 text-white"
+          >
+            <h3
+              class="font-luxury text-lg sm:text-xl font-bold text-white tracking-wide"
+            >
+              RAJA AMPAT
+            </h3>
+            <p class="text-xs text-gray-200">Raja Ampat, Papua Barat Daya</p>
+          </div>
+        </div>
+
+        <!-- Kolom 4: TURKIYE & CANADA (Bertumpuk 2 Kartu) -->
+        <div class="flex flex-col gap-4 h-80 sm:h-96">
+          <!-- Atas: TURKIYE -->
+          <div
+            onclick="
+              openBookingModal('Paket Wisata Kelingking Beach', 'Rp 15.000.000')
+            "
+            class="cursor-pointer group relative flex-1 rounded-2xl overflow-hidden shadow-md"
+          >
+            <img
+              src="images/klk.jpg"
+              alt=" Kelingking Beach"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div
+              class="absolute inset-0 card-gradient-overlay flex flex-col justify-end p-4 text-white"
+            >
+              <h3
+                class="font-luxury text-lg sm:text-xl font-bold text-white tracking-wide"
+              >
+                Kelingking Beach
+              </h3>
+              <p class="text-xs text-gray-200">
+                Pesona tebing ikonik dan panorama laut biru Nusa Penida, Bali
+              </p>
+            </div>
+          </div>
+          <!-- Bawah: CANADA -->
+          <div
+            onclick="
+              openBookingModal('Paket Wisata Derawan Island', 'Rp 24.000.000')
+            "
+            class="cursor-pointer group relative flex-1 rounded-2xl overflow-hidden shadow-md"
+          >
+            <img
+              src="images/drwn.jpg"
+              alt="Derawan Island"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div
+              class="absolute inset-0 card-gradient-overlay flex flex-col justify-end p-4 text-white"
+            >
+              <h3
+                class="font-luxury text-lg sm:text-xl font-bold text-white tracking-wide"
+              >
+                KALIMANTAN
+              </h3>
+              <p class="text-xs text-gray-200">
+                Keindahan pesisir dan surga bawah laut Kepulauan Derawan,
+                Kalimantan
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAGIAN 4: OUR RESPONSIBILITIES (Banner Sunset dengan 4 Kotak Kaca)
+    ====================================================================== -->
+    <!-- =========================================================
+     BAGIAN TESTIMONIAL & KEUNGGULAN (KOLASE FOTO IDENTIK MOBILE & PC)
+     Palet Warna: #520380 -> #3A025B -> #220135 -> #1A0129 -> #11010C
+     ========================================================= -->
+    <section id="responsibilities" class="max-w-5xl mx-auto px-3 sm:px-6 my-16">
+      <div
+        class="relative rounded-[32px] sm:rounded-[40px] overflow-hidden shadow-[0_25px_60px_rgba(17,1,12,0.45)] border border-purple-300/30 px-3 sm:px-8 pt-6 sm:pt-10 pb-12 sm:pb-16 bg-[#11010C]"
+      >
+        <!-- 1. FOTO BACKGROUND CANDI SENJA (JERNIH & ELEGAN) -->
+        <img
+          src="images/jgj1.jpg"
+          alt="Background Candi BARAYA"
+          class="absolute inset-0 w-full h-full object-cover object-center opacity-80"
+        />
+
+        <!-- 2. GRADASI LEMBUT (ATAS BENING, BAWAH DIGELAPKAN SECUKUPNYA UNTUK TEKS) -->
+        <div
+          class="absolute inset-0 pointer-events-none"
+          style="
+            background: linear-gradient(
+              180deg,
+              rgba(26, 1, 41, 0.15) 0%,
+              rgba(34, 1, 53, 0.45) 45%,
+              rgba(17, 1, 12, 0.88) 78%,
+              #11010c 100%
+            );
+          "
+        ></div>
+
+        <!-- 3. GARIS GRID TIPIS HALUS -->
+        <div
+          class="absolute inset-0 opacity-10 pointer-events-none"
+          style="
+            background-image:
+              linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0.25) 1px,
+                transparent 1px
+              ),
+              linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0.25) 1px,
+                transparent 1px
+              );
+            background-size: 12.5% 60px;
+          "
+        ></div>
+        <!-- KOLASE 10 FOTO BERTINGKAT (GRID-COLS-8 TERKUNCI AGAR SAMA DI HP & PC) -->
+        <div
+          class="relative z-10 grid grid-cols-8 gap-1.5 sm:gap-3 items-start"
+        >
+          <!-- Kolom 1 (2 Foto Bertumpuk) -->
+          <div class="flex flex-col gap-1.5 sm:gap-3 mt-4 sm:mt-8">
+            <div
+              class="aspect-square rounded-xl sm:rounded-2xl overflow-hidden border border-white/25 shadow-lg bg-[#220135]"
+            >
+              <img
+                src="images/wisata1.jpg"
+                alt="Perjalanan Bali"
+                class="w-full h-full object-cover hover:scale-110 transition duration-500"
+              />
+            </div>
+            <div
+              class="aspect-square rounded-xl sm:rounded-2xl overflow-hidden border border-white/25 shadow-lg bg-[#220135]"
+            >
+              <img
+                src="images/drwn.jpg"
+                alt="Wisata Jogja"
+                class="w-full h-full object-cover hover:scale-110 transition duration-500"
+              />
+            </div>
+          </div>
+
+          <!-- Kolom 2 (2 Foto Bertumpuk Lebih Tinggi) -->
+          <div class="flex flex-col gap-1.5 sm:gap-3 mt-0 sm:mt-2">
+            <div
+              class="aspect-square rounded-xl sm:rounded-2xl overflow-hidden border border-white/25 shadow-lg bg-[#220135]"
+            >
+              <img
+                src="images/WISATA2.jpg"
+                alt="Wisata Bandung"
+                class="w-full h-full object-cover hover:scale-110 transition duration-500"
+              />
+            </div>
+            <div
+              class="aspect-square rounded-xl sm:rounded-2xl overflow-hidden border border-white/25 shadow-lg bg-[#220135]"
+            >
+              <img
+                src="images/bigbus.jpg"
+                alt="Armada Big Bus"
+                class="w-full h-full object-cover hover:scale-110 transition duration-500"
+              />
+            </div>
+          </div>
+
+          <!-- Kolom 3 (1 Foto Tengah Kiri) -->
+          <div class="flex flex-col gap-1.5 sm:gap-3 mt-7 sm:mt-14">
+            <div
+              class="aspect-square rounded-xl sm:rounded-2xl overflow-hidden border border-white/25 shadow-lg bg-[#220135]"
+            >
+              <img
+                src="images/klk.jpg"
+                alt="Kelingking Beach"
+                class="w-full h-full object-cover hover:scale-110 transition duration-500"
+              />
+            </div>
+          </div>
+
+          <!-- Kolom 4 (1 Foto Atas Tengah Kiri) -->
+          <div class="flex flex-col gap-1.5 sm:gap-3 mt-1 sm:mt-4">
+            <div
+              class="aspect-square rounded-xl sm:rounded-2xl overflow-hidden border border-white/25 shadow-lg bg-[#220135]"
+            >
+              <img
+                src="images/elfbry.jpg"
+                alt="Armada Elf Baraya"
+                class="w-full h-full object-cover hover:scale-110 transition duration-500"
+              />
+            </div>
+          </div>
+
+          <!-- Kolom 5 (1 Foto Tengah Dalam) -->
+          <div class="flex flex-col gap-1.5 sm:gap-3 mt-5 sm:mt-10">
+            <div
+              class="aspect-square rounded-xl sm:rounded-2xl overflow-hidden border border-white/25 shadow-lg bg-[#220135]"
+            >
+              <img
+                src="images/WISATA3.jpg"
+                alt="Wisata Bromo"
+                class="w-full h-full object-cover hover:scale-110 transition duration-500"
+              />
+            </div>
+          </div>
+
+          <!-- Kolom 6 (1 Foto Atas Tengah Kanan) -->
+          <div class="flex flex-col gap-1.5 sm:gap-3 mt-1 sm:mt-3">
+            <div
+              class="aspect-square rounded-xl sm:rounded-2xl overflow-hidden border border-white/25 shadow-lg bg-[#220135]"
+            >
+              <img
+                src="images/rjp.jpg"
+                alt="Raja Ampat"
+                class="w-full h-full object-cover hover:scale-110 transition duration-500"
+              />
+            </div>
+          </div>
+
+          <!-- Kolom 7 (2 Foto Bertumpuk - Kartu Bawah Menonjol Seperti Referensi) -->
+          <div class="flex flex-col gap-1.5 sm:gap-3 mt-6 sm:mt-12">
+            <div
+              class="aspect-square rounded-xl sm:rounded-2xl overflow-hidden border border-white/25 shadow-lg bg-[#220135]"
+            >
+              <img
+                src="images/h3.jpg"
+                alt="Armada Hiace"
+                class="w-full h-full object-cover hover:scale-110 transition duration-500"
+              />
+            </div>
+            <div
+              class="aspect-square rounded-xl sm:rounded-2xl overflow-hidden border-2 border-purple-300/70 shadow-[0_12px_28px_rgba(82,3,128,0.85)] scale-105 bg-[#220135]"
+            >
+              <img
+                src="images/bdg.jpg"
+                alt="Trip Bandung"
+                class="w-full h-full object-cover hover:scale-110 transition duration-500"
+              />
+            </div>
+          </div>
+
+          <!-- Kolom 8 (2 Foto Bertumpuk Kanan) -->
+          <div class="flex flex-col gap-1.5 sm:gap-3 mt-0 sm:mt-2">
+            <div
+              class="aspect-square rounded-xl sm:rounded-2xl overflow-hidden border border-white/25 shadow-lg bg-[#220135]"
+            >
+              <img
+                src="images/mdbs.jpg"
+                alt="Medium Bus Baraya"
+                class="w-full h-full object-cover hover:scale-110 transition duration-500"
+              />
+            </div>
+            <div
+              class="aspect-square rounded-xl sm:rounded-2xl overflow-hidden border border-white/25 shadow-lg bg-[#220135]"
+            >
+              <img
+                src="images/BDR.jpg"
+                alt="Borobudur"
+                class="w-full h-full object-cover hover:scale-110 transition duration-500"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- KONTEN TEKS TENGAH (DI BAWAH LENGKUNGAN KOLASE FOTO) -->
+        <div
+          class="relative z-20 text-center max-w-xl mx-auto -mt-4 sm:-mt-10 px-2"
+        >
+          <!-- Pill Label Kecil -->
+          <span
+            class="inline-block px-3.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-purple-200 bg-[#520380]/50 border border-purple-400/30 backdrop-blur-md mb-3 shadow"
+          >
+            Keunggulan & Galeri Perjalanan
+          </span>
+
+          <!-- Judul Dua Warna Seperti Referensi -->
+          <h2
+            class="text-2xl sm:text-4xl font-extrabold leading-tight tracking-tight text-white"
+          >
+            Dipercaya ribuan pelanggan
+            <span class="block text-purple-300/75 font-bold mt-0.5"
+              >untuk setiap perjalanan wisata</span
+            >
+          </h2>
+
+          <!-- Deskripsi Singkat -->
+          <p
+            class="text-purple-100/75 text-xs sm:text-sm leading-relaxed mt-3.5 mb-7 max-w-md mx-auto"
+          >
+            Armada terawat, driver berpengalaman, layanan 24 jam, dan kemudahan
+            reschedule untuk kenyamanan liburan maupun perjalanan dinas Anda.
+          </p>
+
+          <!-- Tombol Kapsul Gelap Mengilap -->
+          <button
+            type="button"
+            onclick="hubungiAdminCek()"
+            class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full font-bold text-xs sm:text-sm text-white border border-purple-400/40 shadow-[0_10px_30px_rgba(17,1,12,0.85)] hover:scale-105 transition-all duration-300"
+            style="
+              background: linear-gradient(
+                135deg,
+                #520380 0%,
+                #220135 55%,
+                #11010c 100%
+              );
+            "
+          >
+            <span>Konsultasi & Booking Sekarang</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+     FOOTER PALING BAWAH (NUANSA UNGU ROYAL GELAP KE HITAM)
+     ========================================================= -->
+    <footer
+      class="text-purple-100/80 pt-14 pb-8 border-t border-[#520380]/40"
+      style="background: linear-gradient(180deg, #1a0129 0%, #11010c 100%)"
+    >
+      <div
+        class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10"
+      >
+        <!-- Kolom 1: Logo & Deskripsi Brand -->
+        <div>
+          <div class="flex items-center gap-3 mb-3.5">
+            <img
+              src="images/LGBRY.png"
+              alt="Logo BARAYA"
+              class="h-10 w-auto object-contain"
+            />
+            <div>
+              <span
+                class="font-extrabold text-xl tracking-wide text-white block leading-none"
+                >BARAYA</span
+              >
+              <span class="text-[11px] text-purple-300/70 font-medium"
+                >Pariwisata & Travel Charter</span
+              >
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-purple-200/70 leading-relaxed mb-5">
+            Solusi perjalanan wisata, sewa Hiace, Isuzu Elf, Medium Bus, hingga
+            Big Bus yang aman, nyaman, dan tepat waktu untuk setiap kebutuhan
+            perjalanan Anda.
+          </p>
+          <!-- Ikon Sosial Media -->
+          <div class="flex items-center gap-2.5">
+            <a
+              href="#"
+              class="w-9 h-9 rounded-full bg-[#3A025B]/60 border border-purple-400/25 text-white flex items-center justify-center hover:bg-[#520380] transition"
+            >
+              <i class="fa-brands fa-instagram text-sm"></i>
+            </a>
+            <a
+              href="#"
+              class="w-9 h-9 rounded-full bg-[#3A025B]/60 border border-purple-400/25 text-white flex items-center justify-center hover:bg-[#520380] transition"
+            >
+              <i class="fa-brands fa-tiktok text-sm"></i>
+            </a>
+            <a
+              href="#"
+              class="w-9 h-9 rounded-full bg-[#3A025B]/60 border border-purple-400/25 text-white flex items-center justify-center hover:bg-[#520380] transition"
+            >
+              <i class="fa-brands fa-facebook-f text-sm"></i>
+            </a>
+            <button
+              type="button"
+              onclick="hubungiAdminCek()"
+              class="w-9 h-9 rounded-full bg-[#3A025B]/60 border border-purple-400/25 text-white flex items-center justify-center hover:bg-[#520380] transition"
+            >
+              <i class="fa-brands fa-whatsapp text-sm"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kolom 2: Navigasi Cepat -->
+        <div>
+          <h4
+            class="font-bold text-white text-xs sm:text-sm uppercase tracking-wider mb-4"
+          >
+            Layanan Kami
+          </h4>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-purple-200/70">
+            <li>
+              <a href="#booking-reguler" class="hover:text-white transition"
+                >Booking Travel Reguler</a
+              >
+            </li>
+            <li>
+              <a href="#hot-deals" class="hover:text-white transition"
+                >Sewa Hiace & Isuzu Elf</a
+              >
+            </li>
+            <li>
+              <a href="#hot-deals" class="hover:text-white transition"
+                >Sewa Medium Bus & Big Bus</a
+              >
+            </li>
+            <li>
+              <a href="#top-destination" class="hover:text-white transition"
+                >Paket Wisata Populer</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- Kolom 3: Kontak Admin -->
+        <div>
+          <h4
+            class="font-bold text-white text-xs sm:text-sm uppercase tracking-wider mb-4"
+          >
+            Hubungi Admin
+          </h4>
+          <p class="text-xs sm:text-sm text-purple-200/75 mb-1.5">
+            <i class="fa-brands fa-whatsapp text-purple-300 mr-1.5"></i>
+            WhatsApp:
+            <span class="font-semibold text-white">+6285196440079</span>
+          </p>
+          <p class="text-xs sm:text-sm text-purple-200/75 mb-5">
+            <i class="fa-solid fa-location-dot text-purple-300 mr-1.5"></i>
+            Operasional: Bandung & Jabodetabek
+          </p>
+          <button
+            type="button"
+            onclick="hubungiAdminCek()"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs text-white border border-purple-400/35 shadow-lg hover:opacity-90 transition"
+            style="
+              background: linear-gradient(135deg, #520380 0%, #220135 100%);
+            "
+          >
+            <i class="fa-brands fa-whatsapp text-sm"></i>
+            <span>Chat Admin Sekarang</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hak Cipta -->
+      <div
+        class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 text-center text-xs text-purple-300/50"
+      >
+        Copyright &copy; 2026
+        <span class="font-semibold text-purple-200/80">BARAYA Pariwisata</span>.
+        All rights reserved.
+      </div>
+    </footer>
+
+    <!-- =====================================================================
+         FITUR BOOKING INTERAKTIF (MODAL FORM -> LANGSUNG KE WHATSAPP)
+    ====================================================================== -->
+    <div
+      id="booking-modal"
+      class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative animate-fade-in"
+      >
+        <button
+          onclick="closeBookingModal()"
+          class="absolute right-4 top-4 w-8 h-8 rounded-full bg-gray-100 text-gray-600 hover:bg-red-100 hover:text-red-600 flex items-center justify-center"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="text-center mb-5">
+          <span
+            class="inline-block bg-brand-lightPurple text-brand-purple text-xs font-bold px-3 py-1 rounded-full mb-2"
+          >
+            Booking Travel Online
+          </span>
+          <h3
+            id="modal-package-title"
+            class="font-heading font-bold text-lg text-gray-900"
+          >
+            Nama Paket
+          </h3>
+          <p
+            id="modal-package-price"
+            class="text-sm font-semibold text-brand-purple mt-0.5"
+          >
+            Harga
+          </p>
+        </div>
+
+        <form
+          id="booking-form"
+          onsubmit="submitBookingToWhatsApp(event)"
+          class="space-y-3.5 text-sm"
+        >
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1"
+              >Nama Lengkap Pemesan</label
+            >
+            <input
+              type="text"
+              id="cust-name"
+              required
+              placeholder="Contoh: Budi Santoso"
+              class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-brand-purple"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1"
+                >Tanggal Berangkat</label
+              >
+              <input
+                type="date"
+                id="cust-date"
+                required
+                class="w-full border border-gray-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-brand-purple"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1"
+                >Jumlah Peserta</label
+              >
+              <input
+                type="number"
+                id="cust-pax"
+                min="1"
+                value="2"
+                required
+                class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-brand-purple"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1"
+              >Catatan Tambahan (Opsional)</label
+            >
+            <textarea
+              id="cust-notes"
+              rows="2"
+              placeholder="Misal: Request hotel dekat pusat kota..."
+              class="w-full border border-gray-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-brand-purple"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-xl shadow-lg flex items-center justify-center gap-2 transition mt-2"
+          >
+            <i class="fa-brands fa-whatsapp text-lg"></i> Pesan Sekarang via
+            WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT LOGIKA INTERAKTIF
+    ====================================================================== -->
+    <script>
+      // 1. GANTI NOMOR WHATSAPP ADMIN ANDA DI SINI (Awali dengan kode negara 62)
+      const NOMOR_WHATSAPP_ADMIN = "6285196440079";
+
+      // 2. Toggle Menu Mobile
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      mobileBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // 3. Buka & Tutup Modal Booking
+      const modal = document.getElementById("booking-modal");
+      const titleEl = document.getElementById("modal-package-title");
+      const priceEl = document.getElementById("modal-package-price");
+
+      function openBookingModal(packageName, price) {
+        titleEl.textContent = packageName;
+        priceEl.textContent = "Estimasi: " + price;
+        modal.classList.remove("hidden");
+      }
+
+      function closeBookingModal() {
+        modal.classList.add("hidden");
+      }
+
+      // Tutup modal jika klik di luar kotak
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeBookingModal();
+      });
+
+      // 4. Kirim Data Booking Otomatis ke WhatsApp Anda
+      function submitBookingToWhatsApp(event) {
+        event.preventDefault();
+        const paket = titleEl.textContent;
+        const nama = document.getElementById("cust-name").value;
+        const tanggal = document.getElementById("cust-date").value;
+        const peserta = document.getElementById("cust-pax").value;
+        const catatan = document.getElementById("cust-notes").value || "-";
+
+        const pesan =
+          `Halo Admin Ticket BARAYA Saya ingin booking paket wisata:\n\n` +
+          `🌍 *Paket:* ${paket}\n` +
+          `👤 *Nama:* ${nama}\n` +
+          `📅 *Tanggal:* ${tanggal}\n` +
+          `👥 *Jumlah:* ${peserta} Orang\n` +
+          `📝 *Catatan:* ${catatan}\n\n` +
+          `Mohon info ketersediaan dan total biayanya. Terima kasih!`;
+
+        const urlWA = `https://wa.me/${NOMOR_WHATSAPP_ADMIN}?text=${encodeURIComponent(pesan)}`;
+        window.open(urlWA, "_blank");
+        closeBookingModal();
+      }
+      const DAFTAR_KOTA = [
+        "Bandung",
+        "Jakarta",
+        "Bekasi",
+        "Depok",
+        "Bogor",
+        "Tangerang",
+        "Bandara Soekarno-Hatta",
+        "Tasikmalaya",
+        "Garut",
+        "Cirebon",
+        "Sukabumi",
+        "Yogyakarta",
+        "Bali",
+      ];
+      const WA_ADMIN_REGULER = "6285196440079";
+
+      let stateReguler = {
+        armada: "Hiace",
+        asal: "Bandung",
+        tujuan: "Jakarta",
+        tglBerangkat: new Date(2026, 11, 22),
+        waktuBerangkat: "Anytime",
+        pulangPergi: false,
+        tglKembali: null,
+        waktuKembali: "Anytime",
+        penumpang: 1,
+      };
+
+      let tipePilihKota = "asal";
+      let tipeKalender = "berangkat";
+      let bulanTampil = new Date(2026, 11, 1);
+      let tanggalSementara = new Date(2026, 11, 22);
+
+      const NAMA_BULAN = [
+        "Januari",
+        "Februari",
+        "Maret",
+        "April",
+        "Mei",
+        "Juni",
+        "Juli",
+        "Agustus",
+        "September",
+        "Oktober",
+        "November",
+        "Desember",
+      ];
+      const NAMA_BULAN_SINGKAT = [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "Mei",
+        "Jun",
+        "Jul",
+        "Agu",
+        "Sep",
+        "Okt",
+        "Nov",
+        "Des",
+      ];
+
+      function formatTanggalIndo(dateObj) {
+        if (!dateObj) return "Pilih Tanggal";
+        return `${dateObj.getDate()} ${NAMA_BULAN_SINGKAT[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+      }
+
+      function switchTabReguler(tab) {
+        const formBooking = document.getElementById("formBookingReguler");
+        const panelKelola = document.getElementById("panelKelolaPesanan");
+        const tabB = document.getElementById("tabBooking");
+        const tabK = document.getElementById("tabKelola");
+
+        const classAktif =
+          "py-3 px-4 rounded-full font-bold text-xs sm:text-sm text-white bg-gradient-to-b from-[#2c114d] via-[#19082e] to-[#0a0312] shadow-[0_6px_16px_rgba(25,8,46,0.45)] transition-all duration-300";
+        const classNonAktif =
+          "py-3 px-4 rounded-full font-semibold text-xs sm:text-sm text-gray-500 hover:text-gray-800 transition-all duration-300";
+
+        if (tab === "booking") {
+          formBooking.classList.remove("hidden");
+          panelKelola.classList.add("hidden");
+          tabB.className = classAktif;
+          tabK.className = classNonAktif;
+        } else {
+          formBooking.classList.add("hidden");
+          panelKelola.classList.remove("hidden");
+          tabK.className = classAktif;
+          tabB.className = classNonAktif;
+        }
+      }
+      function tutupSemuaDropdown() {
+        [
+          "dropdownArmada",
+          "dropdownKotaModal",
+          "dropdownWaktuBerangkat",
+          "dropdownWaktuKembali",
+          "dropdownPenumpang",
+        ].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add("hidden");
+        });
+      }
+
+      function toggleDropdown(id) {
+        const target = document.getElementById(id);
+        const isHidden = target.classList.contains("hidden");
+        tutupSemuaDropdown();
+        if (isHidden) target.classList.remove("hidden");
+      }
+
+      function pilihArmada(nama) {
+        stateReguler.armada = nama;
+        document.getElementById("selectedArmada").innerText = nama;
+        tutupSemuaDropdown();
+      }
+
+      function bukaDropdownKota(tipe) {
+        tutupSemuaDropdown();
+        tipePilihKota = tipe;
+        document.getElementById("inputSearchKota").value = "";
+        renderDaftarKota(DAFTAR_KOTA);
+        document.getElementById("dropdownKotaModal").classList.remove("hidden");
+        document.getElementById("inputSearchKota").focus();
+      }
+
+      function renderDaftarKota(list) {
+        const ul = document.getElementById("listKotaContainer");
+        ul.innerHTML = "";
+        list.forEach((kota) => {
+          const li = document.createElement("li");
+          li.className =
+            "px-3 py-3 hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 cursor-pointer transition";
+          li.innerText = kota;
+          li.onclick = () => {
+            if (tipePilihKota === "asal") {
+              stateReguler.asal = kota;
+              document.getElementById("textKotaAsal").innerText = kota;
+            } else {
+              stateReguler.tujuan = kota;
+              document.getElementById("textKotaTujuan").innerText = kota;
+            }
+            tutupSemuaDropdown();
+          };
+          ul.appendChild(li);
+        });
+      }
+
+      function filterDaftarKota() {
+        const keyword = document
+          .getElementById("inputSearchKota")
+          .value.toLowerCase();
+        renderDaftarKota(
+          DAFTAR_KOTA.filter((k) => k.toLowerCase().includes(keyword)),
+        );
+      }
+
+      function tukarKota() {
+        const temp = stateReguler.asal;
+        stateReguler.asal = stateReguler.tujuan;
+        stateReguler.tujuan = temp;
+        document.getElementById("textKotaAsal").innerText = stateReguler.asal;
+        document.getElementById("textKotaTujuan").innerText =
+          stateReguler.tujuan;
+      }
+
+      function pilihWaktu(tipe, jam) {
+        if (tipe === "berangkat") {
+          stateReguler.waktuBerangkat = jam;
+          document.getElementById("displayWaktuBerangkat").innerText = jam;
+        } else {
+          stateReguler.waktuKembali = jam;
+          document.getElementById("displayWaktuKembali").innerText = jam;
+        }
+        tutupSemuaDropdown();
+      }
+
+      function cekPulangPergi() {
+        const isChecked = document.getElementById("togglePulangPergi").checked;
+        stateReguler.pulangPergi = isChecked;
+        document
+          .getElementById("boxTanggalKembali")
+          .classList.toggle("hidden", !isChecked);
+      }
+
+      function pilihPenumpang(jumlah) {
+        stateReguler.penumpang = jumlah;
+        document.getElementById("displayPenumpang").innerText =
+          `${jumlah} Orang`;
+        tutupSemuaDropdown();
+      }
+
+      function bukaKalender(tipe) {
+        tutupSemuaDropdown();
+        tipeKalender = tipe;
+        const refDate =
+          tipe === "berangkat"
+            ? stateReguler.tglBerangkat
+            : stateReguler.tglKembali || stateReguler.tglBerangkat;
+        tanggalSementara = new Date(refDate.getTime());
+        bulanTampil = new Date(refDate.getFullYear(), refDate.getMonth(), 1);
+        renderKalender();
+        document.getElementById("modalKalender").classList.remove("hidden");
+      }
+
+      function tutupKalender() {
+        document.getElementById("modalKalender").classList.add("hidden");
+      }
+
+      function gantiBulan(delta) {
+        bulanTampil.setMonth(bulanTampil.getMonth() + delta);
+        renderKalender();
+      }
+
+      function renderKalender() {
+        document.getElementById("kalenderHeaderTanggal").innerText =
+          formatTanggalIndo(tanggalSementara);
+        document.getElementById("kalenderBulanTahun").innerText =
+          `${NAMA_BULAN[bulanTampil.getMonth()]} ${bulanTampil.getFullYear()}`;
+        const grid = document.getElementById("kalenderGridTanggal");
+        grid.innerHTML = "";
+        const hariPertama = new Date(
+          bulanTampil.getFullYear(),
+          bulanTampil.getMonth(),
+          1,
+        ).getDay();
+        const totalHari = new Date(
+          bulanTampil.getFullYear(),
+          bulanTampil.getMonth() + 1,
+          0,
+        ).getDate();
+        for (let i = 0; i < hariPertama; i++)
+          grid.appendChild(document.createElement("div"));
+        for (let tgl = 1; tgl <= totalHari; tgl++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.innerText = tgl;
+          const isSelected =
+            tanggalSementara.getDate() === tgl &&
+            tanggalSementara.getMonth() === bulanTampil.getMonth() &&
+            tanggalSementara.getFullYear() === bulanTampil.getFullYear();
+          btn.className = isSelected
+            ? "w-8 h-8 mx-auto rounded-full bg-purple-300 text-[#1e1b24] font-bold"
+            : "w-8 h-8 mx-auto rounded-full hover:bg-white/15 text-gray-200 transition";
+          btn.onclick = () => {
+            tanggalSementara = new Date(
+              bulanTampil.getFullYear(),
+              bulanTampil.getMonth(),
+              tgl,
+            );
+            renderKalender();
+          };
+          grid.appendChild(btn);
+        }
+      }
+
+      function konfirmasiTanggal() {
+        if (tipeKalender === "berangkat") {
+          stateReguler.tglBerangkat = new Date(tanggalSementara.getTime());
+          document.getElementById("displayTglBerangkat").innerText =
+            formatTanggalIndo(stateReguler.tglBerangkat);
+        } else {
+          stateReguler.tglKembali = new Date(tanggalSementara.getTime());
+          document.getElementById("displayTglKembali").innerText =
+            formatTanggalIndo(stateReguler.tglKembali);
+        }
+        tutupKalender();
+      }
+
+      function kirimBookingReguler(e) {
+        e.preventDefault();
+        if (
+          stateReguler.asal === "Pilih Keberangkatan" ||
+          stateReguler.tujuan === "Pilih Tujuan"
+        ) {
+          alert("Silakan pilih kota Keberangkatan dan Tujuan terlebih dahulu.");
+          return;
+        }
+        if (stateReguler.pulangPergi && !stateReguler.tglKembali) {
+          alert("Silakan pilih Tanggal Kembali terlebih dahulu.");
+          return;
+        }
+
+        let pesan =
+          `Halo Admin BARAYA, saya ingin booking perjalanan reguler:\n\n` +
+          `• *Layanan Armada:* ${stateReguler.armada}\n` +
+          `• *Rute:* ${stateReguler.asal} → ${stateReguler.tujuan}\n` +
+          `• *Berangkat:* ${formatTanggalIndo(stateReguler.tglBerangkat)} (${stateReguler.waktuBerangkat})\n`;
+
+        if (stateReguler.pulangPergi) {
+          pesan += `• *Pulang:* ${formatTanggalIndo(stateReguler.tglKembali)} (${stateReguler.waktuKembali})\n`;
+        }
+
+        pesan += `• *Jumlah Penumpang:* ${stateReguler.penumpang} Orang\n\nMohon info ketersediaan kursi dan total biayanya. Terima kasih!`;
+
+        // 1. Buka WhatsApp
+        window.open(
+          `https://wa.me/${WA_ADMIN_REGULER}?text=${encodeURIComponent(pesan)}`,
+          "_blank",
+        );
+
+        // 2. Kosongkan & kembalikan semua isian form ke awal
+        resetFormBookingReguler();
+      }
+
+      function resetFormBookingReguler() {
+        stateReguler = {
+          armada: "Hiace",
+          asal: "Pilih Keberangkatan",
+          tujuan: "Pilih Tujuan",
+          tglBerangkat: null,
+          waktuBerangkat: "Anytime",
+          pulangPergi: false,
+          tglKembali: null,
+          waktuKembali: "Anytime",
+          penumpang: 1,
+        };
+
+        const isiTeks = (daftarId, teks) => {
+          daftarId.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = teks;
+          });
+        };
+
+        isiTeks(["selectedArmada", "textArmada", "labelArmada"], "Hiace");
+        isiTeks(
+          ["selectedAsal", "textAsal", "labelAsal"],
+          "Pilih Keberangkatan",
+        );
+        isiTeks(
+          ["selectedTujuan", "textTujuan", "labelTujuan"],
+          "Pilih Tujuan",
+        );
+        isiTeks(
+          ["selectedTglBerangkat", "textTglBerangkat", "labelTglBerangkat"],
+          "Pilih Tanggal",
+        );
+        isiTeks(
+          [
+            "selectedWaktuBerangkat",
+            "textWaktuBerangkat",
+            "labelWaktuBerangkat",
+          ],
+          "Anytime",
+        );
+        isiTeks(
+          ["selectedTglKembali", "textTglKembali", "labelTglKembali"],
+          "Pilih Tanggal",
+        );
+        isiTeks(
+          ["selectedWaktuKembali", "textWaktuKembali", "labelWaktuKembali"],
+          "Anytime",
+        );
+        isiTeks(
+          ["selectedPenumpang", "textPenumpang", "labelPenumpang"],
+          "1 Orang",
+        );
+
+        const switchPP =
+          document.getElementById("switchPulangPergi") ||
+          document.getElementById("togglePulangPergi");
+        if (switchPP && switchPP.checked) {
+          switchPP.click();
+        }
+      }
+
+      function hubungiAdminCek() {
+        window.open(
+          `https://wa.me/${WA_ADMIN_REGULER}?text=${encodeURIComponent("Halo Admin BARAYA, saya ingin cek/ubah jadwal pesanan reguler saya.")}`,
+          "_blank",
+        );
+      }
+      function pilihMenuMobile(elemenKlik) {
+        const semuaMenu = document.querySelectorAll(".nav-mobile-item");
+        const classAktif =
+          "nav-mobile-item flex items-center gap-3 px-3.5 py-2.5 rounded-2xl font-bold text-sm text-white bg-gradient-to-r from-[#2c114d] via-[#19082e] to-[#0a0312] shadow-md transition-all duration-200";
+        const classBiasa =
+          "nav-mobile-item flex items-center gap-3 px-3.5 py-2.5 rounded-2xl font-semibold text-sm text-gray-700 hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 hover:text-[#2c114d] transition-all duration-200";
+
+        // 1. Kembalikan semua menu ke tampilan polos
+        semuaMenu.forEach((item) => {
+          item.className = classBiasa;
+        });
+
+        // 2. Ubah menu yang baru diklik menjadi kapsul ungu-hitam timbul
+        elemenKlik.className = classAktif;
+
+        // 3. Beri jeda sebentar agar perpindahan warna terlihat jelas sebelum menu tertutup
+        setTimeout(() => {
+          const mobileMenu = document.getElementById("mobile-menu");
+          if (mobileMenu) mobileMenu.classList.add("hidden");
+        }, 300);
+      }
+      // Menyimpan posisi slot saat ini: [kiri, tengah, kanan]
+      let urutanKartuHero = [0, 1, 2];
+
+      function renderPosisiKartuHero() {
+        const jarakGeser = window.innerWidth < 640 ? 95 : 135;
+
+        urutanKartuHero.forEach((idKartu, slot) => {
+          const el = document.getElementById("heroCard" + idKartu);
+          const badge = el.querySelector(".badge-favorit");
+          if (!el) return;
+
+          if (slot === 0) {
+            // Posisi Kiri (Miring ke dalam)
+            el.style.zIndex = "10";
+            el.style.transform = `translateX(-${jarakGeser}px) rotateY(22deg) scale(0.84)`;
+            el.style.opacity = "0.92";
+            el.classList.remove("border-2", "border-white/60");
+            el.classList.add("border", "border-white/40");
+            if (badge) badge.classList.add("hidden");
+          } else if (slot === 1) {
+            // Posisi Tengah (Aktif & Tegak di Depan)
+            el.style.zIndex = "30";
+            el.style.transform = "translateX(0px) rotateY(0deg) scale(1)";
+            el.style.opacity = "1";
+            el.classList.remove("border", "border-white/40");
+            el.classList.add("border-2", "border-white/60");
+            if (badge) badge.classList.remove("hidden");
+          } else if (slot === 2) {
+            // Posisi Kanan (Miring ke dalam)
+            el.style.zIndex = "10";
+            el.style.transform = `translateX(${jarakGeser}px) rotateY(-22deg) scale(0.84)`;
+            el.style.opacity = "0.92";
+            el.classList.remove("border-2", "border-white/60");
+            el.classList.add("border", "border-white/40");
+            if (badge) badge.classList.add("hidden");
+          }
+        });
+      }
+
+      function tukarPosisiKartu(idKlik) {
+        const slotKlik = urutanKartuHero.indexOf(idKlik);
+        if (slotKlik === 1) return; // Sudah di tengah
+
+        // Tukar kartu yang diklik dengan kartu yang sedang di tengah (slot 1)
+        const kartuTengahLama = urutanKartuHero[1];
+        urutanKartuHero[1] = idKlik;
+        urutanKartuHero[slotKlik] = kartuTengahLama;
+
+        renderPosisiKartuHero();
+      }
+
+      // Jalankan posisi awal saat halaman dimuat & saat ukuran layar berubah
+      renderPosisiKartuHero();
+      window.addEventListener("resize", renderPosisiKartuHero);
+    </script>
+  </body>
+</html>
