@@ -65,11 +65,11 @@
         );
       }
     </style>
-    <!-- Font Mewah & Segar: Playfair Display + Plus Jakarta Sans -->
+    <!-- Font Elegan & Profesional: Cormorant Garamond + Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -77,76 +77,104 @@
         font-family: "Plus Jakarta Sans", sans-serif;
       }
       .font-luxury {
-        font-family: "Playfair Display", serif;
+        font-family: "Outfit", sans-serif;
+        letter-spacing: -0.02em;
       }
     </style>
   </head>
-  <body class="bg-white text-gray-800 font-sans antialiased overflow-x-hidden">
+  <body
+    class="text-white font-sans antialiased overflow-x-hidden min-h-screen"
+    style="
+      background:
+        radial-gradient(circle at 82% 18%, rgba(13, 13, 14, 0.55) 0%, rgba(52, 6, 92, 0.15) 42%, transparent 70%),
+        radial-gradient(circle at 15% 58%, rgba(182, 48, 245, 0.4) 0%, transparent 55%),
+        radial-gradient(circle at 85% 88%, rgba(107, 24, 146, 0.45) 0%, transparent 60%),
+        linear-gradient(160deg, #2b0675 0%, #4409a8 38%, #340787 72%, #1d034f 100%);
+      background-attachment: fixed;
+    "
+  >
     <!-- =====================================================================
          BAGIAN 1: HEADER & HERO SECTION
          (Cara ganti background utama: ubah link pada style="background-image: url('...')")
     ====================================================================== -->
     <header
-      class="relative bg-cover bg-center pb-28 md:pb-36"
-      style="background-image: url(&quot;images/head11.jpg&quot;)"
+      class="relative w-full h-[540px] sm:h-[640px] rounded-b-[32px] sm:rounded-b-[44px] overflow-hidden shadow-[0_25px_55px_rgba(17,1,12,0.45)] mb-12 bg-[#140238]"
+      onmouseenter="hentikanHeroSlide()"
+      onmouseleave="mulaiHeroSlide()"
     >
-      <!-- Overlay Gelap/Ungu Transparan -->
-      <div class="absolute inset-0 hero-overlay"></div>
-
-      <!-- Navbar -->
+      <!-- NAVBAR ATAS (Gaya Referensi: Logo Kiri, Menu Tengah, Tombol Aksi Kanan) -->
       <nav
-        class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-4 flex items-center justify-between"
+        class="absolute top-0 left-0 right-0 z-30 max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-4 flex items-center justify-between"
       >
-        <!-- Logo -->
-        <a href="#" class="flex items-center">
+        <!-- Logo Kiri Atas -->
+        <a href="#" class="flex items-center gap-2.5">
           <img
             src="images/LGBRY.png"
             alt="Logo Baraya"
-            class="h-10 sm:h-12 w-auto object-contain"
+            class="h-10 sm:h-11 w-auto object-contain drop-shadow"
           />
+          <span class="font-extrabold text-white text-lg tracking-tight hidden sm:inline drop-shadow">
+            BARAYA
+          </span>
         </a>
 
-        <!-- Menu Desktop -->
+        <!-- Menu Navigasi Tengah (Desktop) -->
         <ul
-          class="hidden md:flex items-center gap-8 text-sm font-medium text-white"
+          class="hidden md:flex items-center gap-8 text-sm font-semibold text-white/95 drop-shadow"
         >
           <li>
-            <a href="#" class="text-pink-300 border-b-2 border-pink-400 pb-1"
+            <a href="#" class="text-white font-bold border-b-2 border-purple-400 pb-1"
               >Home</a
             >
           </li>
           <li>
-            <a href="#hot-deals" class="hover:text-pink-200 transition"
+            <a href="#hot-deals" class="hover:text-purple-200 transition"
               >Sewa Armada</a
             >
           </li>
           <li>
-            <a href="#top-destination" class="hover:text-pink-200 transition"
+            <a href="#top-destination" class="hover:text-purple-200 transition"
               >Paket Tour</a
             >
           </li>
           <li>
-            <a href="#responsibilities" class="hover:text-pink-200 transition"
+            <a href="#responsibilities" class="hover:text-purple-200 transition"
               >Travel</a
             >
           </li>
         </ul>
 
-        <!-- Tombol Hamburger Mobile -->
-        <button
-          id="mobile-menu-btn"
-          class="md:hidden text-white bg-brand-purple/80 p-2.5 rounded-lg focus:outline-none"
-        >
-          <i class="fa-solid fa-bars text-lg"></i>
-        </button>
+        <!-- Tombol Kanan (Desktop) & Hamburger (Mobile) -->
+        <div class="flex items-center gap-3">
+          <a
+            href="#booking-reguler"
+            class="hidden md:inline-block text-xs font-bold text-white/90 hover:text-white transition"
+          >
+            Cek Jadwal
+          </a>
+          <button
+            type="button"
+            onclick="hubungiAdminCek()"
+            class="hidden md:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#9303C5] to-[#520380] hover:opacity-95 text-white font-bold text-xs shadow-lg border border-white/20 transition cursor-pointer"
+          >
+            <span>Booking</span>
+          </button>
+
+          <!-- Tombol Hamburger Mobile -->
+          <button
+            id="mobile-menu-btn"
+            class="md:hidden text-white bg-[#9303C5]/85 backdrop-blur-xs p-2.5 rounded-lg shadow focus:outline-none"
+          >
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
       </nav>
 
-      <!-- Mobile Menu Modern (Mengambang di Sebelah Kanan) -->
+      <!-- MOBILE MENU -->
       <div
         id="mobile-menu"
         class="hidden md:hidden absolute right-4 top-20 z-50 w-64 bg-white/95 backdrop-blur-md rounded-[28px] shadow-[0_20px_50px_rgba(18,7,31,0.32)] border border-purple-950/10 p-3 text-gray-800 transition-all duration-300"
       >
-        <!-- Header Brand di Dalam Menu -->
         <div
           class="flex items-center gap-3 px-3 py-2.5 mb-2 border-b border-gray-100"
         >
@@ -163,7 +191,6 @@
           </div>
         </div>
 
-        <!-- Daftar Menu dengan Ikon & Kapsul Aktif -->
         <div class="space-y-1">
           <a
             href="#"
@@ -180,7 +207,7 @@
             class="nav-mobile-item flex items-center gap-3 px-3.5 py-2.5 rounded-2xl font-semibold text-sm text-gray-700 hover:bg-gradient-to-r hover:from-[#2c114d]/15 hover:to-[#0a0312]/10 hover:text-[#2c114d] transition-all duration-200"
           >
             <i class="fa-solid fa-van-shuttle w-4 text-center"></i>
-            <span>Sewa Armada</span>
+            <span>Layanan Armada</span>
           </a>
 
           <a
@@ -202,7 +229,6 @@
           </a>
         </div>
 
-        <!-- Garis Pemisah & Menu Bawah -->
         <div class="mt-2 pt-2 border-t border-gray-100 space-y-1">
           <a
             href="#responsibilities"
@@ -210,7 +236,7 @@
             class="nav-mobile-item flex items-center gap-3 px-3.5 py-2 rounded-2xl font-medium text-xs text-gray-500 hover:bg-gray-100 hover:text-gray-900 transition"
           >
             <i class="fa-solid fa-shield-halved w-4 text-center"></i>
-            <span>Layanan & Jaminan</span>
+            <span>Layanan &amp; Jaminan</span>
           </a>
 
           <button
@@ -224,143 +250,175 @@
         </div>
       </div>
 
-      <!-- Konten Hero -->
+      <!-- SLIDER TRACK HORIZONTAL (KIRI - KANAN) -->
       <div
-        class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 md:pt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+        id="heroSliderTrack"
+        class="flex w-full h-full transition-transform duration-700 ease-in-out"
       >
-        <!-- Teks Kiri -->
-        <div class="lg:col-span-6 text-white text-center lg:text-left">
-          <span
-            class="inline-block px-3.5 py-1 mb-3 rounded-full text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-purple-200 bg-white/10 border border-white/20 backdrop-blur-md"
-          >
-            BARAYA PARIWISATA &amp; CHARTER
-          </span>
+        <!-- SLIDE 1: BROMO (bck2.jpeg) -->
+        <div class="w-full h-full shrink-0 relative bg-[#1d034f]">
+          <img
+            src="images/bck2.jpeg"
+            alt="Wisata Bromo"
+            class="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-b from-[#090214]/65 via-transparent to-[#090214]/55"
+          ></div>
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-[#090214]/85 via-[#090214]/35 to-transparent"
+          ></div>
 
-          <h1
-            class="font-luxury text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight drop-shadow-md"
+          <div
+            class="relative z-10 max-w-6xl mx-auto h-full px-5 sm:px-6 flex flex-col justify-end sm:justify-center pb-16 sm:pb-0 pt-24 text-left"
           >
-            Perjalanan Berkelas,<br />
-            <span class="italic font-semibold text-purple-200"
-              >Kenyamanan Tanpa Batas</span
-            >
-          </h1>
-
-          <p
-            class="mt-4 text-xs sm:text-base text-white/90 font-normal max-w-lg mx-auto lg:mx-0 leading-relaxed"
-          >
-            Layanan sewa armada wisata eksklusif dan perjalanan reguler
-            terpercaya dengan standar kenyamanan terbaik di setiap rute Anda.
-          </p>
-          <div class="mt-6">
-            <a
-              href="#hot-deals"
-              class="inline-block border border-white/80 hover:bg-white hover:text-brand-purple text-white text-xs sm:text-sm font-medium px-8 py-2.5 rounded-full transition duration-300 shadow-lg"
-            >
-              Booking sekarang
-            </a>
+            <div class="max-w-md">
+              <h2
+                class="font-luxury text-3xl sm:text-5xl font-extrabold text-white leading-[1.08] tracking-tight drop-shadow-md"
+              >
+                Explore<br />
+                <span class="uppercase text-purple-200">BROMO</span>
+              </h2>
+              <p
+                class="text-white/85 text-xs sm:text-sm mt-3 leading-relaxed max-w-[260px] sm:max-w-sm drop-shadow"
+              >
+                Nikmati keindahan matahari terbit &amp; eksotisme lautan pasir
+                bersama armada terbaik Baraya Pariwisata.
+              </p>
+              <button
+                type="button"
+                onclick="openBookingModal('Paket Wisata BROMO', 'Hubungi Admin')"
+                class="mt-5 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#9303C5] to-[#520380] hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-lg border border-white/20 transition cursor-pointer"
+              >
+                <span>Pesan Sekarang</span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- 3 Kartu Gambar Bertingkat di Kanan (Persis seperti desain) -->
-        <div
-          class="lg:col-span-6 relative h-64 sm:h-80 flex items-center justify-center mt-2 [perspective:1200px]"
-        >
-          <!-- Kartu 0: BALI -->
+        <!-- SLIDE 2: BANDUNG (bck3.jpeg) -->
+        <div class="w-full h-full shrink-0 relative bg-[#1d034f]">
+          <img
+            src="images/bck3.jpeg"
+            alt="Wisata Bandung"
+            class="absolute inset-0 w-full h-full object-cover object-center"
+          />
           <div
-            id="heroCard0"
-            onclick="tukarPosisiKartu(0)"
-            class="kartu-hero-3d absolute w-40 sm:w-48 h-56 sm:h-72 rounded-3xl overflow-hidden border border-white/40 bg-white/10 backdrop-blur-md shadow-[0_15px_35px_rgba(0,0,0,0.45)] cursor-pointer select-none"
-            style="transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1)"
-          >
-            <img
-              src="images/wisata1.jpg"
-              alt="Bali"
-              class="w-full h-full object-cover"
-            />
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-white/20"
-            ></div>
-            <div
-              class="badge-favorit hidden absolute top-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[10px] text-white font-medium"
-            >
-              Favorit
-            </div>
-            <div class="absolute bottom-3.5 left-3.5 right-3.5 text-left">
-              <p
-                class="text-white font-extrabold text-sm sm:text-base tracking-wide drop-shadow"
-              >
-                Bali
-              </p>
-              <p class="text-white/80 text-[10px] sm:text-xs leading-snug">
-                Pulau Dewata & pantai eksotis
-              </p>
-            </div>
-          </div>
+            class="absolute inset-0 bg-gradient-to-b from-[#090214]/65 via-transparent to-[#090214]/55"
+          ></div>
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-[#090214]/85 via-[#090214]/35 to-transparent"
+          ></div>
 
-          <!-- Kartu 1: BANDUNG (Default di Tengah) -->
           <div
-            id="heroCard1"
-            onclick="tukarPosisiKartu(1)"
-            class="kartu-hero-3d absolute w-40 sm:w-48 h-56 sm:h-72 rounded-3xl overflow-hidden border-2 border-white/60 bg-white/15 backdrop-blur-lg shadow-[0_25px_50px_rgba(15,5,24,0.65)] cursor-pointer select-none"
-            style="transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1)"
+            class="relative z-10 max-w-6xl mx-auto h-full px-5 sm:px-6 flex flex-col justify-end sm:justify-center pb-16 sm:pb-0 pt-24 text-left"
           >
-            <img
-              src="images/WISATA2.jpg"
-              alt="Bandung"
-              class="w-full h-full object-cover"
-            />
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-white/20"
-            ></div>
-            <div
-              class="badge-favorit absolute top-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[10px] text-white font-medium"
-            >
-              Favorit
-            </div>
-            <div class="absolute bottom-3.5 left-3.5 right-3.5 text-left">
-              <p
-                class="text-white font-extrabold text-sm sm:text-base tracking-wide drop-shadow"
+            <div class="max-w-md">
+              <h2
+                class="font-luxury text-3xl sm:text-5xl font-extrabold text-white leading-[1.08] tracking-tight drop-shadow-md"
               >
-                Bandung
-              </p>
-              <p class="text-white/80 text-[10px] sm:text-xs leading-snug">
-                Wisata kota sejuk, kuliner & heritage
-              </p>
-            </div>
-          </div>
-
-          <!-- Kartu 2: BROMO -->
-          <div
-            id="heroCard2"
-            onclick="tukarPosisiKartu(2)"
-            class="kartu-hero-3d absolute w-40 sm:w-48 h-56 sm:h-72 rounded-3xl overflow-hidden border border-white/40 bg-white/10 backdrop-blur-md shadow-[0_15px_35px_rgba(0,0,0,0.45)] cursor-pointer select-none"
-            style="transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1)"
-          >
-            <img
-              src="images/WISATA3.jpg"
-              alt="Bromo"
-              class="w-full h-full object-cover"
-            />
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-white/20"
-            ></div>
-            <div
-              class="badge-favorit hidden absolute top-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[10px] text-white font-medium"
-            >
-              Favorit
-            </div>
-            <div class="absolute bottom-3.5 left-3.5 right-3.5 text-left">
+                Explore<br />
+                <span class="uppercase text-purple-200">BANDUNG</span>
+              </h2>
               <p
-                class="text-white font-extrabold text-sm sm:text-base tracking-wide drop-shadow"
+                class="text-white/85 text-xs sm:text-sm mt-3 leading-relaxed max-w-[260px] sm:max-w-sm drop-shadow"
               >
-                Bromo
+                Udara pegunungan yang sejuk, wisata kuliner, dan heritage ikonik
+                Kota Kembang yang berkesan.
               </p>
-              <p class="text-white/80 text-[10px] sm:text-xs leading-snug">
-                Sunrise adventure & lautan pasir
-              </p>
+              <button
+                type="button"
+                onclick="openBookingModal('Paket Wisata BANDUNG', 'Hubungi Admin')"
+                class="mt-5 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#9303C5] to-[#520380] hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-lg border border-white/20 transition cursor-pointer"
+              >
+                <span>Pesan Sekarang</span>
+              </button>
             </div>
           </div>
         </div>
+
+        <!-- SLIDE 3: BALI (bck11 (1).jpeg) -->
+        <div class="w-full h-full shrink-0 relative bg-[#1d034f]">
+          <img
+            src="images/bck11 (1).jpeg"
+            alt="Wisata Bali"
+            class="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-b from-[#090214]/65 via-transparent to-[#090214]/55"
+          ></div>
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-[#090214]/85 via-[#090214]/35 to-transparent"
+          ></div>
+
+          <div
+            class="relative z-10 max-w-6xl mx-auto h-full px-5 sm:px-6 flex flex-col justify-end sm:justify-center pb-16 sm:pb-0 pt-24 text-left"
+          >
+            <div class="max-w-md">
+              <h2
+                class="font-luxury text-3xl sm:text-5xl font-extrabold text-white leading-[1.08] tracking-tight drop-shadow-md"
+              >
+                Explore<br />
+                <span class="uppercase text-purple-200">BALI</span>
+              </h2>
+              <p
+                class="text-white/85 text-xs sm:text-sm mt-3 leading-relaxed max-w-[260px] sm:max-w-sm drop-shadow"
+              >
+                Pesona Pulau Dewata dengan pura megah, pantai eksotis, dan
+                kenyamanan perjalanan keluarga.
+              </p>
+              <button
+                type="button"
+                onclick="openBookingModal('Paket Wisata BALI', 'Rp 12.000.000')"
+                class="mt-5 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#9303C5] to-[#520380] hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-lg border border-white/20 transition cursor-pointer"
+              >
+                <span>Pesan Sekarang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Panah Geser Kiri & Kanan -->
+      <button
+        type="button"
+        onclick="geserHeroManual(-1)"
+        aria-label="Slide Sebelumnya"
+        class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/35 hover:bg-[#9303C5] text-white backdrop-blur-md border border-white/20 items-center justify-center transition cursor-pointer"
+      >
+        <i class="fa-solid fa-chevron-left text-sm"></i>
+      </button>
+      <button
+        type="button"
+        onclick="geserHeroManual(1)"
+        aria-label="Slide Berikutnya"
+        class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/35 hover:bg-[#9303C5] text-white backdrop-blur-md border border-white/20 items-center justify-center transition cursor-pointer"
+      >
+        <i class="fa-solid fa-chevron-right text-sm"></i>
+      </button>
+
+      <!-- 3 Titik Indikator di Tengah Bawah (Gaya Referensi Gambar 1) -->
+      <div
+        class="absolute bottom-5 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"
+      >
+        <button
+          type="button"
+          onclick="keHeroSlide(0)"
+          aria-label="Slide 1 Bromo"
+          class="hero-dot w-5 h-1.5 rounded-full bg-purple-300 transition-all duration-300 cursor-pointer"
+        ></button>
+        <button
+          type="button"
+          onclick="keHeroSlide(1)"
+          aria-label="Slide 2 Bandung"
+          class="hero-dot w-1.5 h-1.5 rounded-full bg-white/50 hover:bg-white transition-all duration-300 cursor-pointer"
+        ></button>
+        <button
+          type="button"
+          onclick="keHeroSlide(2)"
+          aria-label="Slide 3 Bali"
+          class="hero-dot w-1.5 h-1.5 rounded-full bg-white/50 hover:bg-white transition-all duration-300 cursor-pointer"
+        ></button>
       </div>
     </header>
     <!-- =========================================================
@@ -788,7 +846,7 @@
             type="submit"
             class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#2e1052] via-[#1c0933] to-[#0b0314] hover:opacity-95 text-white font-bold text-base shadow-lg shadow-purple-950/30 transition transform active:scale-98"
           >
-            Booking via WhatsApp
+            Cari Jadwal & Harga
           </button>
         </form>
 
@@ -894,242 +952,328 @@
     <!-- =========================================================
      HOT DEALS / PILIHAN ARMADA (GRID 2x2 IDENTIK MOBILE & PC)
      ========================================================= -->
-    <section id="hot-deals" class="max-w-4xl mx-auto px-3 sm:px-6 my-14">
+    
+      <section id="hot-deals" class="max-w-4xl mx-auto px-3 sm:px-6 my-12">
       <div
-        class="bg-white rounded-[32px] shadow-[0_20px_50px_rgba(17,1,12,0.08)] border border-gray-100 px-4 sm:px-8 py-8 sm:py-10"
+        class="bg-white rounded-[28px] shadow-[0_20px_50px_rgba(17,1,12,0.18)] border border-gray-100 px-4 sm:px-6 py-6 sm:py-8"
       >
-        <!-- Judul Section -->
-        <div class="text-center mb-7 sm:mb-9">
-          <h2
-            class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#3A025B]"
-          >
-            PILIHAN ARMADA
-          </h2>
-          <p class="text-gray-500 text-xs sm:text-sm mt-1">
-            Armada pariwisata nyaman & terawat dengan penawaran terbaik BARAYA
-          </p>
+        <!-- Header Atas -->
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <h2
+              class="text-lg sm:text-2xl font-extrabold tracking-tight text-gray-900"
+            >
+              Pilihan Armada
+            </h2>
+            <div
+              class="w-8 h-1 rounded-full bg-gradient-to-r from-[#E855D8] to-[#B829A8] mt-1"
+            ></div>
+          </div>
+
+          <!-- Tombol Slide Kiri & Kanan -->
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="geserArmada(-1)"
+              aria-label="Geser Kiri"
+              class="w-8 h-8 rounded-full border border-gray-200 bg-gray-50 hover:bg-[#E855D8] hover:text-white hover:border-[#E855D8] text-gray-700 flex items-center justify-center transition cursor-pointer"
+            >
+              <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <button
+              type="button"
+              onclick="geserArmada(1)"
+              aria-label="Geser Kanan"
+              class="w-8 h-8 rounded-full border border-gray-200 bg-gray-50 hover:bg-[#E855D8] hover:text-white hover:border-[#E855D8] text-gray-700 flex items-center justify-center transition cursor-pointer"
+            >
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+          </div>
         </div>
 
-        <!-- GRID 2 KOLOM x 2 BARIS (TERKUNCI SAMA DI HP & PC) -->
-        <div class="grid grid-cols-2 gap-3 sm:gap-6">
+        <!-- Track Horizontal Carousel -->
+        <div
+          id="armadaCarouselTrack"
+          class="flex gap-3 sm:gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2"
+          style="scrollbar-width: none; -ms-overflow-style: none;"
+        >
           <!-- KARTU 1: BIG BUS -->
           <div
-            onclick="
-              openBookingModal(
-                'Big Bus Pariwisata',
-                '45 - 59 Seat • Full AC, WiFi, TV, Karaoke',
-              )
-            "
-            class="group relative aspect-[3/4] rounded-[22px] sm:rounded-[28px] overflow-hidden shadow-lg cursor-pointer bg-gray-900"
+            onclick="openBookingModal('Big Bus Pariwisata', '45 - 59 Seat • Full AC, WiFi, TV, Karaoke')"
+            class="shrink-0 w-[44%] sm:w-[31.5%] snap-start bg-[#FAF7FC] rounded-[20px] p-2.5 border border-purple-100 shadow-sm hover:shadow-md transition cursor-pointer group flex flex-col justify-between"
           >
-            <!-- Foto Armada Jernih (Gradasi Sangat Tipis) -->
-            <img
-              src="images/bigbus.jpg"
-              alt="Big Bus Pariwisata"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-            />
-            <!-- Overlay Gelap Sangat Tipis di Atas Saja Agar Teks Terbaca -->
-            <div
-              class="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/15"
-            ></div>
-
-            <!-- Teks Atas (Gaya Referensi) -->
-            <div
-              class="absolute top-3.5 left-3.5 right-3.5 sm:top-6 sm:left-6 sm:right-6 z-10"
-            >
-              <h3
-                class="text-white font-bold text-lg sm:text-3xl tracking-tight leading-none drop-shadow"
-              >
-                Big Bus
+            <div>
+              <div class="relative aspect-[4/3] rounded-[14px] overflow-hidden bg-gray-900">
+                <img
+                  src="images/bigbus.jpg"
+                  alt="Big Bus Pariwisata"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <span
+                  class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-white/95 text-gray-900 text-[9px] sm:text-[10px] font-extrabold shadow-xs"
+                >
+                  45-59 Seat
+                </span>
+              </div>
+              <h3 class="font-extrabold text-gray-900 text-xs sm:text-base mt-2.5 leading-tight truncate">
+                Big Bus Pariwisata
               </h3>
-              <span
-                class="inline-block mt-1.5 sm:mt-2 px-2 py-0.5 rounded-full text-[8px] sm:text-[10px] font-semibold uppercase tracking-wider text-white/95 bg-black/35 backdrop-blur-sm"
-              >
-                45 - 59 Seat • Full Fasilitas
-              </span>
+              <p class="text-[10px] sm:text-xs text-gray-500 mt-0.5 truncate">
+                Rombongan Besar
+              </p>
+              <div class="flex items-center gap-2 sm:gap-3 text-[9px] sm:text-[11px] text-gray-500 mt-2">
+                <span><i class="fa-solid fa-snowflake text-purple-600 mr-0.5"></i> AC</span>
+                <span><i class="fa-solid fa-wifi text-purple-600 mr-0.5"></i> WiFi</span>
+                <span><i class="fa-solid fa-tv text-purple-600 mr-0.5"></i> TV</span>
+              </div>
             </div>
-
-            <!-- Kapsul Putih Mengambang di Bawah (Gaya Referensi) -->
-            <div
-              class="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-4 sm:left-4 sm:right-4 z-10 bg-white/95 backdrop-blur-md rounded-full px-3 py-2 sm:px-5 sm:py-3 flex items-center justify-between shadow-md group-hover:bg-white transition"
-            >
+            <div class="flex items-center justify-between mt-3 pt-2 border-t border-purple-100/70">
+              <span class="font-extrabold text-xs sm:text-sm text-[#B829A8]">
+                Book Now
+              </span>
               <span
-                class="text-[9px] sm:text-xs font-bold uppercase tracking-wider text-gray-500 truncate"
-                >AC • WiFi • TV</span
+                class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-r from-[#E855D8] to-[#B829A8] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition"
               >
-              <span
-                class="text-[10px] sm:text-xs font-extrabold text-[#3A025B] shrink-0 ml-1"
-                >Book now</span
-              >
+                <i class="fa-solid fa-arrow-right text-[10px] sm:text-xs"></i>
+              </span>
             </div>
           </div>
 
           <!-- KARTU 2: ISUZU ELF -->
           <div
-            onclick="
-              openBookingModal(
-                'Isuzu Elf Long',
-                '15 - 19 Seat • Full AC, WiFi, TV',
-              )
-            "
-            class="group relative aspect-[3/4] rounded-[22px] sm:rounded-[28px] overflow-hidden shadow-lg cursor-pointer bg-gray-900"
+            onclick="openBookingModal('Isuzu Elf Long', '15 - 19 Seat • Full AC, WiFi, TV')"
+            class="shrink-0 w-[44%] sm:w-[31.5%] snap-start bg-[#FAF7FC] rounded-[20px] p-2.5 border border-purple-100 shadow-sm hover:shadow-md transition cursor-pointer group flex flex-col justify-between"
           >
-            <img
-              src="images/elfbry.jpg"
-              alt="Isuzu Elf Baraya"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-            />
-            <div
-              class="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/15"
-            ></div>
-
-            <!-- Teks Atas + Pill Kanan Atas -->
-            <div
-              class="absolute top-3.5 left-3.5 right-3.5 sm:top-6 sm:left-6 sm:right-6 z-10"
-            >
-              <h3
-                class="text-white font-bold text-lg sm:text-3xl tracking-tight leading-none drop-shadow"
-              >
-                Isuzu Elf
-              </h3>
-              <div
-                class="flex items-center justify-between gap-1 mt-1.5 sm:mt-2"
-              >
+            <div>
+              <div class="relative aspect-[4/3] rounded-[14px] overflow-hidden bg-gray-900">
+                <img
+                  src="images/elfbry.jpg"
+                  alt="Isuzu Elf Long"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
                 <span
-                  class="inline-block px-2 py-0.5 rounded-full text-[8px] sm:text-[10px] font-semibold uppercase tracking-wider text-white/95 bg-black/35 backdrop-blur-sm"
+                  class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-white/95 text-gray-900 text-[9px] sm:text-[10px] font-extrabold shadow-xs"
                 >
-                  15 - 19 Seat
-                </span>
-                <span
-                  class="inline-block px-2 py-0.5 rounded-full text-[8px] sm:text-[10px] font-bold uppercase tracking-wider text-white bg-[#220135]/90 shadow"
-                >
-                  FAVORIT
+                  15-19 Seat
                 </span>
               </div>
+              <h3 class="font-extrabold text-gray-900 text-xs sm:text-base mt-2.5 leading-tight truncate">
+                Isuzu Elf Long
+              </h3>
+              <p class="text-[10px] sm:text-xs text-gray-500 mt-0.5 truncate">
+                Favorit Keluarga
+              </p>
+              <div class="flex items-center gap-2 sm:gap-3 text-[9px] sm:text-[11px] text-gray-500 mt-2">
+                <span><i class="fa-solid fa-snowflake text-purple-600 mr-0.5"></i> AC</span>
+                <span><i class="fa-solid fa-wifi text-purple-600 mr-0.5"></i> WiFi</span>
+                <span><i class="fa-solid fa-tv text-purple-600 mr-0.5"></i> TV</span>
+              </div>
             </div>
-
-            <!-- Kapsul Putih Mengambang di Bawah -->
-            <div
-              class="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-4 sm:left-4 sm:right-4 z-10 bg-white/95 backdrop-blur-md rounded-full px-3 py-2 sm:px-5 sm:py-3 flex items-center justify-between shadow-md group-hover:bg-white transition"
-            >
+            <div class="flex items-center justify-between mt-3 pt-2 border-t border-purple-100/70">
+              <span class="font-extrabold text-xs sm:text-sm text-[#B829A8]">
+                Book Now
+              </span>
               <span
-                class="text-[9px] sm:text-xs font-bold uppercase tracking-wider text-gray-500 truncate"
-                >AC • WiFi • TV</span
+                class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-r from-[#E855D8] to-[#B829A8] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition"
               >
-              <span
-                class="text-[10px] sm:text-xs font-extrabold text-[#3A025B] shrink-0 ml-1"
-                >Book now</span
-              >
+                <i class="fa-solid fa-arrow-right text-[10px] sm:text-xs"></i>
+              </span>
             </div>
           </div>
 
           <!-- KARTU 3: TOYOTA HIACE -->
           <div
-            onclick="
-              openBookingModal(
-                'Toyota Hiace',
-                '11 - 14 Seat • Captain Seat / Commuter',
-              )
-            "
-            class="group relative aspect-[3/4] rounded-[22px] sm:rounded-[28px] overflow-hidden shadow-lg cursor-pointer bg-gray-900"
+            onclick="openBookingModal('Toyota Hiace', '11 - 14 Seat • Captain Seat / Commuter')"
+            class="shrink-0 w-[44%] sm:w-[31.5%] snap-start bg-[#FAF7FC] rounded-[20px] p-2.5 border border-purple-100 shadow-sm hover:shadow-md transition cursor-pointer group flex flex-col justify-between"
           >
-            <img
-              src="images/h3.jpg"
-              alt="Toyota Hiace"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-            />
-            <div
-              class="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/15"
-            ></div>
-
-            <!-- Teks Atas + Pill Kanan Atas -->
-            <div
-              class="absolute top-3.5 left-3.5 right-3.5 sm:top-6 sm:left-6 sm:right-6 z-10"
-            >
-              <h3
-                class="text-white font-bold text-lg sm:text-3xl tracking-tight leading-none drop-shadow"
-              >
-                Hiace
-              </h3>
-              <div
-                class="flex items-center justify-between gap-1 mt-1.5 sm:mt-2"
-              >
+            <div>
+              <div class="relative aspect-[4/3] rounded-[14px] overflow-hidden bg-gray-900">
+                <img
+                  src="images/h3.jpg"
+                  alt="Toyota Hiace"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
                 <span
-                  class="inline-block px-2 py-0.5 rounded-full text-[8px] sm:text-[10px] font-semibold uppercase tracking-wider text-white/95 bg-black/35 backdrop-blur-sm"
+                  class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-white/95 text-gray-900 text-[9px] sm:text-[10px] font-extrabold shadow-xs"
                 >
-                  11 - 14 Seat
-                </span>
-                <span
-                  class="inline-block px-2 py-0.5 rounded-full text-[8px] sm:text-[10px] font-bold uppercase tracking-wider text-white bg-[#220135]/90 shadow"
-                >
-                  BEST RATED
+                  11-14 Seat
                 </span>
               </div>
+              <h3 class="font-extrabold text-gray-900 text-xs sm:text-base mt-2.5 leading-tight truncate">
+                Toyota Hiace
+              </h3>
+              <p class="text-[10px] sm:text-xs text-gray-500 mt-0.5 truncate">
+                Best Rated VIP
+              </p>
+              <div class="flex items-center gap-2 sm:gap-3 text-[9px] sm:text-[11px] text-gray-500 mt-2">
+                <span><i class="fa-solid fa-snowflake text-purple-600 mr-0.5"></i> AC</span>
+                <span><i class="fa-solid fa-wifi text-purple-600 mr-0.5"></i> WiFi</span>
+                <span><i class="fa-solid fa-tv text-purple-600 mr-0.5"></i> TV</span>
+              </div>
             </div>
-
-            <!-- Kapsul Putih Mengambang di Bawah -->
-            <div
-              class="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-4 sm:left-4 sm:right-4 z-10 bg-white/95 backdrop-blur-md rounded-full px-3 py-2 sm:px-5 sm:py-3 flex items-center justify-between shadow-md group-hover:bg-white transition"
-            >
+            <div class="flex items-center justify-between mt-3 pt-2 border-t border-purple-100/70">
+              <span class="font-extrabold text-xs sm:text-sm text-[#B829A8]">
+                Book Now
+              </span>
               <span
-                class="text-[9px] sm:text-xs font-bold uppercase tracking-wider text-gray-500 truncate"
-                >AC • WiFi • TV</span
+                class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-r from-[#E855D8] to-[#B829A8] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition"
               >
-              <span
-                class="text-[10px] sm:text-xs font-extrabold text-[#3A025B] shrink-0 ml-1"
-                >Book now</span
-              >
+                <i class="fa-solid fa-arrow-right text-[10px] sm:text-xs"></i>
+              </span>
             </div>
           </div>
 
           <!-- KARTU 4: MEDIUM BUS -->
           <div
-            onclick="
-              openBookingModal(
-                'Medium Bus Pariwisata',
-                '31 - 35 Seat • Full AC, WiFi, TV',
-              )
-            "
-            class="group relative aspect-[3/4] rounded-[22px] sm:rounded-[28px] overflow-hidden shadow-lg cursor-pointer bg-gray-900"
+            onclick="openBookingModal('Medium Bus Pariwisata', '31 - 35 Seat • Full AC, WiFi, TV')"
+            class="shrink-0 w-[44%] sm:w-[31.5%] snap-start bg-[#FAF7FC] rounded-[20px] p-2.5 border border-purple-100 shadow-sm hover:shadow-md transition cursor-pointer group flex flex-col justify-between"
           >
-            <img
-              src="images/mdbs.jpg"
-              alt="Medium Bus Baraya"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-            />
-            <div
-              class="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/15"
-            ></div>
-
-            <!-- Teks Atas -->
-            <div
-              class="absolute top-3.5 left-3.5 right-3.5 sm:top-6 sm:left-6 sm:right-6 z-10"
-            >
-              <h3
-                class="text-white font-bold text-lg sm:text-3xl tracking-tight leading-none drop-shadow"
-              >
+            <div>
+              <div class="relative aspect-[4/3] rounded-[14px] overflow-hidden bg-gray-900">
+                <img
+                  src="images/mdbs.jpg"
+                  alt="Medium Bus Pariwisata"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <span
+                  class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-white/95 text-gray-900 text-[9px] sm:text-[10px] font-extrabold shadow-xs"
+                >
+                  31-35 Seat
+                </span>
+              </div>
+              <h3 class="font-extrabold text-gray-900 text-xs sm:text-base mt-2.5 leading-tight truncate">
                 Medium Bus
               </h3>
+              <p class="text-[10px] sm:text-xs text-gray-500 mt-0.5 truncate">
+                Trip Rombongan
+              </p>
+              <div class="flex items-center gap-2 sm:gap-3 text-[9px] sm:text-[11px] text-gray-500 mt-2">
+                <span><i class="fa-solid fa-snowflake text-purple-600 mr-0.5"></i> AC</span>
+                <span><i class="fa-solid fa-wifi text-purple-600 mr-0.5"></i> WiFi</span>
+                <span><i class="fa-solid fa-tv text-purple-600 mr-0.5"></i> TV</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between mt-3 pt-2 border-t border-purple-100/70">
+              <span class="font-extrabold text-xs sm:text-sm text-[#B829A8]">
+                Book Now
+              </span>
               <span
-                class="inline-block mt-1.5 sm:mt-2 px-2 py-0.5 rounded-full text-[8px] sm:text-[10px] font-semibold uppercase tracking-wider text-white/95 bg-black/35 backdrop-blur-sm"
+                class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-r from-[#E855D8] to-[#B829A8] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition"
               >
-                31 - 35 Seat • Rombongan
+                <i class="fa-solid fa-arrow-right text-[10px] sm:text-xs"></i>
               </span>
             </div>
+          </div>
+        </div>
+      </div>
+      <!-- =====================================================================
+         BANNER PROMO & PENAWARAN SPESIAL (AUTO SLIDER KIRI - KANAN)
+    ====================================================================== -->
+    </div>
 
-            <!-- Kapsul Putih Mengambang di Bawah -->
-            <div
-              class="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-4 sm:left-4 sm:right-4 z-10 bg-white/95 backdrop-blur-md rounded-full px-3 py-2 sm:px-5 sm:py-3 flex items-center justify-between shadow-md group-hover:bg-white transition"
-            >
-              <span
-                class="text-[9px] sm:text-xs font-bold uppercase tracking-wider text-gray-500 truncate"
-                >AC • WiFi • TV</span
-              >
-              <span
-                class="text-[10px] sm:text-xs font-extrabold text-[#3A025B] shrink-0 ml-1"
-                >Book now</span
-              >
+      <!-- =====================================================================
+           BANNER PROMO & PENAWARAN SPESIAL (UKURAN SEJAJAR & RAPAT)
+      ====================================================================== -->
+      <div
+        id="promo-banner"
+        class="max-w-4xl mx-auto mt-4 sm:mt-5"
+        onmouseenter="hentikanAutoSlideBanner()"
+        onmouseleave="mulaiAutoSlideBanner()"
+      >
+        <div
+          class="relative rounded-[24px] sm:rounded-[32px] overflow-hidden shadow-[0_15px_35px_rgba(34,1,53,0.16)] border-2 border-[#520380] bg-[#520380] group"
+        >
+          <!-- Track Gambar Slider (Rasio 16:9 Presisi) -->
+          <div
+            id="bannerSliderTrack"
+            class="flex transition-transform duration-700 ease-in-out"
+          >
+            <!-- Slide 1 -->
+            <div class="w-full shrink-0 aspect-[16/9]">
+              <img
+                src="images/bnr4.jpg"
+                alt="Promo Trip Bali Diskon 30%"
+                onclick="openBookingModal('Promo Spesial Bali (Diskon s.d 30%)', 'Hubungi Admin untuk Harga Promo')"
+                class="w-full h-full object-cover cursor-pointer"
+              />
             </div>
+
+            <!-- Slide 2 -->
+            <div class="w-full shrink-0 aspect-[16/9]">
+              <img
+                src="images/bnr3.jpg"
+                alt="Student Promo Diskon 500rb"
+                onclick="openBookingModal('Promo Student Ticket (Diskon s.d 500rb)', 'Hubungi Admin untuk Klaim Promo')"
+                class="w-full h-full object-cover cursor-pointer"
+              />
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="w-full shrink-0 aspect-[16/9]">
+              <img
+                src="images/bnr2.jpg"
+                alt="Promo Liburan Diskon 50%"
+                onclick="openBookingModal('Promo Liburan Hemat (Diskon s.d 50%)', 'Hubungi Admin untuk Klaim Promo')"
+                class="w-full h-full object-cover cursor-pointer"
+              />
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="w-full shrink-0 aspect-[16/9]">
+              <img
+                src="images/bner.jpg"
+                alt="Explore The Travel Bersama Baraya"
+                onclick="openBookingModal('Special Tour Packages Bersama BARAYA', 'Diskon s.d 50%')"
+                class="w-full h-full object-cover cursor-pointer"
+              />
+            </div>
+          </div>
+
+          <!-- Tombol Panah Kiri -->
+          <button
+            type="button"
+            onclick="geserBanner(-1)"
+            aria-label="Slide Sebelumnya"
+            class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#1a0129]/65 hover:bg-[#520380] text-white backdrop-blur-md border border-white/25 flex items-center justify-center shadow-lg opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition duration-300"
+          >
+            <i class="fa-solid fa-chevron-left text-xs sm:text-sm"></i>
+          </button>
+
+          <!-- Tombol Panah Kanan -->
+          <button
+            type="button"
+            onclick="geserBanner(1)"
+            aria-label="Slide Berikutnya"
+            class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#1a0129]/65 hover:bg-[#520380] text-white backdrop-blur-md border border-white/25 flex items-center justify-center shadow-lg opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition duration-300"
+          >
+            <i class="fa-solid fa-chevron-right text-xs sm:text-sm"></i>
+          </button>
+
+          <!-- Titik Indikator Bawah (Dots) -->
+          <div
+            id="bannerDotsContainer"
+            class="absolute bottom-2.5 sm:bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-full bg-black/35 backdrop-blur-md border border-white/15"
+          >
+            <button
+              type="button"
+              onclick="keSlideBanner(0)"
+              class="banner-dot w-5 sm:w-6 h-1.5 sm:h-2 rounded-full bg-white transition-all duration-300"
+            ></button>
+            <button
+              type="button"
+              onclick="keSlideBanner(1)"
+              class="banner-dot w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-white/45 hover:bg-white/80 transition-all duration-300"
+            ></button>
+            <button
+              type="button"
+              onclick="keSlideBanner(2)"
+              class="banner-dot w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-white/45 hover:bg-white/80 transition-all duration-300"
+            ></button>
+            <button
+              type="button"
+              onclick="keSlideBanner(3)"
+              class="banner-dot w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-white/45 hover:bg-white/80 transition-all duration-300"
+            ></button>
           </div>
         </div>
       </div>
@@ -1138,190 +1282,299 @@
     <!-- =====================================================================
          BAGIAN 3: TOP DESTINATION (Bento Grid 4 Kolom Seperti Gambar)
     ====================================================================== -->
-    <section
-      id="top-destination"
-      class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-12"
-    >
-      <div class="text-center mb-8">
-        <div class="text-center mb-8 sm:mb-10">
-          <span
-            class="inline-block px-3 py-1 mb-2 rounded-full text-[10px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-[#520380] bg-purple-100/80"
-          >
-            RUTE &amp; WISATA PILIHAN
-          </span>
-          <h2
-            class="font-luxury text-2xl sm:text-4xl font-bold text-[#220135] tracking-tight"
-          >
-            Destinasi Wisata
-            <span class="italic text-[#520380]">Terpopuler</span>
-          </h2>
-          <p class="text-gray-500 text-xs sm:text-sm mt-2 max-w-md mx-auto">
-            Jelajahi berbagai destinasi favorit di Nusantara dengan kenyamanan
-            armada pariwisata terbaik dari BARAYA
-          </p>
-        </div>
-      </div>
-
-      <!-- Bento Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Kolom 1: PAKISTAN (Tinggi Penuh) -->
-        <div
-          onclick="openBookingModal('Paket Wisata BALI', 'Rp 12.000.000')"
-          class="cursor-pointer group relative h-80 sm:h-96 rounded-2xl overflow-hidden shadow-md"
-        >
-          <img
-            src="images/jogja.jpg"
-            alt="BALI"
-            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-          />
+    <section id="top-destination" class="max-w-5xl mx-auto px-4 sm:px-6 my-16"></section>
+   <div class="text-center mb-8 sm:mb-10">
+     <h2
+       class="font-luxury text-2xl sm:text-4xl font-bold text-white tracking-tight"
+     >
+       Destinasi Wisata
+       <span class="italic text-fuchsia-300">Terpopuler</span>
+     </h2>
+     <p class="text-purple-100 text-xs sm:text-sm mt-2 max-w-md mx-auto">
+       Jelajahi berbagai destinasi favorit di Nusantara dengan kenyamanan
+       armada pariwisata terbaik dari BARAYA
+     </p>
+   </div>
+     <!-- Bento Grid 2 Baris Simetris (Sama di HP & PC) -->
+      <div class="space-y-4 sm:space-y-5">
+        <!-- BARIS 1: 1 KIRI (BALI) + 2 KANAN (JOGJA & BOROBUDUR) -->
+        <div class="grid grid-cols-2 gap-3 sm:gap-5">
+          <!-- Kiri: BALI (Tinggi Penuh) -->
           <div
-            class="absolute inset-0 card-gradient-overlay flex flex-col justify-end p-5 text-center text-white"
-          >
-            <h3
-              class="font-luxury text-lg sm:text-xl font-bold text-white tracking-wide"
-            >
-              BALI
-            </h3>
-            <p class="text-xs font-semibold text-pink-200 mb-2">
-              Pura Lempuyang
-            </p>
-            <p class="text-[10px] text-gray-200 leading-relaxed line-clamp-4">
-              Pura Penataran Agung Lempuyang menjadi gerbang utama dengan candi
-              terbelah ikonik berlatar Gunung Agung,puncak tertinggi sebagai
-              bagian dari Sad Kahyangan Jagad dan Pura Lempuyang Madya
-              menawarkan jalur pendakian hutan yang lebih tenang di lereng
-              tengah.
-            </p>
-          </div>
-        </div>
-
-        <!-- Kolom 2: INDIA & ITALY (Bertumpuk 2 Kartu) -->
-        <div class="flex flex-col gap-4 h-80 sm:h-96">
-          <!-- Atas: INDIA -->
-          <div
-            onclick="openBookingModal('Paket Wisata JOGJA', 'Rp 9.800.000')"
-            class="cursor-pointer group relative flex-1 rounded-2xl overflow-hidden shadow-md"
+            onclick="openBookingModal('Paket Wisata BALI', 'Rp 12.000.000')"
+            class="cursor-pointer group relative h-72 sm:h-96 rounded-2xl overflow-hidden shadow-md"
           >
             <img
-              src="images/jgj1.jpg"
-              alt="JOGJA"
+              src="images/jogja.jpg"
+              alt="BALI"
               class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
             />
             <div
-              class="absolute inset-0 card-gradient-overlay flex flex-col justify-end p-4 text-white"
+              class="absolute inset-0 card-gradient-overlay flex flex-col justify-end p-4 sm:p-5 text-center text-white"
             >
               <h3
-                class="font-luxury text-lg sm:text-xl font-bold text-white tracking-wide"
+                class="font-luxury text-base sm:text-xl font-bold text-white tracking-wide"
               >
-                JOGJA
+                BALI
               </h3>
-              <p class="text-xs text-gray-200">Candi Prambanan</p>
-            </div>
-          </div>
-          <!-- Bawah: ITALY -->
-          <div
-            onclick="
-              openBookingModal('Paket Wisata Borobudur', 'Rp 21.000.000')
-            "
-            class="cursor-pointer group relative flex-1 rounded-2xl overflow-hidden shadow-md"
-          >
-            <img
-              src="images/BDR.jpg"
-              alt="Italy Colosseum"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-            />
-            <div
-              class="absolute inset-0 card-gradient-overlay flex flex-col justify-end p-4 text-white"
-            >
-              <h3
-                class="font-luxury text-lg sm:text-xl font-bold text-white tracking-wide"
-              >
-                BOROBUDUR
-              </h3>
-              <p class="text-xs text-gray-200">Magelang</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Kolom 3: FRANCE (Tinggi Penuh) -->
-        <div
-          onclick="openBookingModal('Paket Wisata Raja Ampat', 'Rp 23.500.000')"
-          class="cursor-pointer group relative h-80 sm:h-96 rounded-2xl overflow-hidden shadow-md"
-        >
-          <img
-            src="images/rjp.jpg"
-            alt="RAJA AMPAT"
-            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-          />
-          <div
-            class="absolute inset-0 card-gradient-overlay flex flex-col justify-end p-4 text-white"
-          >
-            <h3
-              class="font-luxury text-lg sm:text-xl font-bold text-white tracking-wide"
-            >
-              RAJA AMPAT
-            </h3>
-            <p class="text-xs text-gray-200">Raja Ampat, Papua Barat Daya</p>
-          </div>
-        </div>
-
-        <!-- Kolom 4: TURKIYE & CANADA (Bertumpuk 2 Kartu) -->
-        <div class="flex flex-col gap-4 h-80 sm:h-96">
-          <!-- Atas: TURKIYE -->
-          <div
-            onclick="
-              openBookingModal('Paket Wisata Kelingking Beach', 'Rp 15.000.000')
-            "
-            class="cursor-pointer group relative flex-1 rounded-2xl overflow-hidden shadow-md"
-          >
-            <img
-              src="images/klk.jpg"
-              alt=" Kelingking Beach"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-            />
-            <div
-              class="absolute inset-0 card-gradient-overlay flex flex-col justify-end p-4 text-white"
-            >
-              <h3
-                class="font-luxury text-lg sm:text-xl font-bold text-white tracking-wide"
-              >
-                Kelingking Beach
-              </h3>
-              <p class="text-xs text-gray-200">
-                Pesona tebing ikonik dan panorama laut biru Nusa Penida, Bali
+              <p class="text-[11px] sm:text-xs font-semibold text-pink-200 mb-1.5">
+                Pura Lempuyang
+              </p>
+              <p class="text-[9px] sm:text-[10px] text-gray-200 leading-relaxed line-clamp-4">
+                Pura Penataran Agung Lempuyang menjadi gerbang utama dengan candi
+                terbelah ikonik berlatar Gunung Agung, puncak tertinggi sebagai
+                bagian dari Sad Kahyangan Jagad dan Pura Lempuyang Madya
+                menawarkan jalur pendakian hutan yang lebih tenang di lereng
+                tengah.
               </p>
             </div>
           </div>
-          <!-- Bawah: CANADA -->
+
+          <!-- Kanan: JOGJA & BOROBUDUR (2 Kartu Bertumpuk) -->
+          <div class="flex flex-col gap-3 sm:gap-5 h-72 sm:h-96">
+            <!-- Atas: JOGJA -->
+            <div
+              onclick="openBookingModal('Paket Wisata JOGJA', 'Rp 9.800.000')"
+              class="cursor-pointer group relative flex-1 rounded-2xl overflow-hidden shadow-md"
+            >
+              <img
+                src="images/jgj1.jpg"
+                alt="JOGJA"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+              <div
+                class="absolute inset-0 card-gradient-overlay flex flex-col justify-end p-3.5 sm:p-4 text-white"
+              >
+                <h3
+                  class="font-luxury text-base sm:text-xl font-bold text-white tracking-wide leading-tight"
+                >
+                  JOGJA
+                </h3>
+                <p class="text-[11px] sm:text-xs text-gray-200">Candi Prambanan</p>
+              </div>
+            </div>
+
+            <!-- Bawah: BOROBUDUR -->
+            <div
+              onclick="openBookingModal('Paket Wisata Borobudur', 'Rp 21.000.000')"
+              class="cursor-pointer group relative flex-1 rounded-2xl overflow-hidden shadow-md"
+            >
+              <img
+                src="images/BDR.jpg"
+                alt="Borobudur Magelang"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+              <div
+                class="absolute inset-0 card-gradient-overlay flex flex-col justify-end p-3.5 sm:p-4 text-white"
+              >
+                <h3
+                  class="font-luxury text-base sm:text-xl font-bold text-white tracking-wide leading-tight"
+                >
+                  BOROBUDUR
+                </h3>
+                <p class="text-[11px] sm:text-xs text-gray-200">Magelang</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BARIS 2: 2 KIRI (KELINGKING BEACH & KALIMANTAN) + 1 KANAN (RAJA AMPAT) -->
+        <div class="grid grid-cols-2 gap-3 sm:gap-5">
+          <!-- Kiri: KELINGKING BEACH & KALIMANTAN (2 Kartu Bertumpuk) -->
+          <div class="flex flex-col gap-3 sm:gap-5 h-72 sm:h-96">
+            <!-- Atas: KELINGKING BEACH -->
+            <div
+              onclick="openBookingModal('Paket Wisata Kelingking Beach', 'Rp 15.000.000')"
+              class="cursor-pointer group relative flex-1 rounded-2xl overflow-hidden shadow-md"
+            >
+              <img
+                src="images/klk.jpg"
+                alt="Kelingking Beach"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+              <div
+                class="absolute inset-0 card-gradient-overlay flex flex-col justify-end p-3.5 sm:p-4 text-white"
+              >
+                <h3
+                  class="font-luxury text-sm sm:text-xl font-bold text-white tracking-wide leading-tight"
+                >
+                  Kelingking Beach
+                </h3>
+                <p class="text-[10px] sm:text-xs text-gray-200 line-clamp-2">
+                  Pesona tebing ikonik dan panorama laut biru Nusa Penida, Bali
+                </p>
+              </div>
+            </div>
+
+            <!-- Bawah: KALIMANTAN -->
+            <div
+              onclick="openBookingModal('Paket Wisata Derawan Island', 'Rp 24.000.000')"
+              class="cursor-pointer group relative flex-1 rounded-2xl overflow-hidden shadow-md"
+            >
+              <img
+                src="images/drwn.jpg"
+                alt="Derawan Island"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+              <div
+                class="absolute inset-0 card-gradient-overlay flex flex-col justify-end p-3.5 sm:p-4 text-white"
+              >
+                <h3
+                  class="font-luxury text-sm sm:text-xl font-bold text-white tracking-wide leading-tight"
+                >
+                  KALIMANTAN
+                </h3>
+                <p class="text-[10px] sm:text-xs text-gray-200 line-clamp-2">
+                  Keindahan pesisir dan surga bawah laut Kepulauan Derawan
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kanan: RAJA AMPAT (Tinggi Penuh) -->
           <div
-            onclick="
-              openBookingModal('Paket Wisata Derawan Island', 'Rp 24.000.000')
-            "
-            class="cursor-pointer group relative flex-1 rounded-2xl overflow-hidden shadow-md"
+            onclick="openBookingModal('Paket Wisata Raja Ampat', 'Rp 23.500.000')"
+            class="cursor-pointer group relative h-72 sm:h-96 rounded-2xl overflow-hidden shadow-md"
           >
             <img
-              src="images/drwn.jpg"
-              alt="Derawan Island"
+              src="images/rjp.jpg"
+              alt="RAJA AMPAT"
               class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
             />
             <div
-              class="absolute inset-0 card-gradient-overlay flex flex-col justify-end p-4 text-white"
+              class="absolute inset-0 card-gradient-overlay flex flex-col justify-end p-4 sm:p-5 text-center text-white"
             >
               <h3
-                class="font-luxury text-lg sm:text-xl font-bold text-white tracking-wide"
+                class="font-luxury text-base sm:text-xl font-bold text-white tracking-wide"
               >
-                KALIMANTAN
+                RAJA AMPAT
               </h3>
-              <p class="text-xs text-gray-200">
-                Keindahan pesisir dan surga bawah laut Kepulauan Derawan,
-                Kalimantan
+              <p class="text-[11px] sm:text-xs font-semibold text-pink-200 mb-1.5">
+                Papua Barat Daya
+              </p>
+              <p class="text-[9px] sm:text-[10px] text-gray-200 leading-relaxed line-clamp-4">
+                Gugusan pulau karst eksotis dengan kejernihan laut biru toska
+                dan keanekaragaman hayati bawah laut kelas dunia yang memukau.
               </p>
             </div>
           </div>
         </div>
       </div>
     </section>
+<!-- SECTION PROMO SPESIAL (AUTO-SCROLL CAROUSEL) -->
+    <section class="py-10 sm:py-14 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Judul Tengah ala Referensi -->
+        <div class="text-center mb-7">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Promo Spesial
+          </h2>
+          <p class="text-xs sm:text-sm text-purple-100/80">
+            Penawaran terbatas &amp; cashback perjalanan bersama Baraya Pariwisata
+          </p>
+        </div>
 
+        <!-- Wrapper Carousel + Tombol Panah Kiri & Kanan -->
+        <div
+          class="relative group"
+          onmouseenter="pauseAutoPromo()"
+          onmouseleave="startAutoPromo()"
+        >
+          <!-- Tombol Panah Kiri -->
+          <button
+  type="button"
+  onclick="geserPromo(-1)"
+  aria-label="Geser Kiri"
+  class="flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white text-[#520380] shadow-md border border-purple-100 hover:bg-[#520380] hover:text-white transition absolute left-2 sm:-left-3 top-1/2 -translate-y-1/2 z-20 cursor-pointer"
+>
+  <i class="fa-solid fa-chevron-left text-[10px] sm:text-xs"></i>
+</button>
+
+          <!-- Track Banner Horizontal (3 Kartu di Layar Desktop, 16:9 Rounded) -->
+          <div
+            id="promoCarouselTrack"
+            class="flex gap-4 sm:gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory py-2"
+            style="scrollbar-width: none; -ms-overflow-style: none;"
+          >
+            <!-- Banner 1 -->
+            <div class="shrink-0 w-full sm:w-[48%] lg:w-[calc(33.333%-14px)] snap-start">
+  <div class="aspect-video rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-purple-100 transition duration-300 group/card cursor-pointer bg-purple-950">
+                <img
+                  src="images/pmr (1).jpeg"
+                  alt="Promo Liburan Tanpa Ribet Baraya Pariwisata"
+                  class="w-full h-full object-cover group-hover/card:scale-105 transition duration-500"
+                />
+              </div>
+            </div>
+
+            <!-- Banner 2 -->
+            <div class="shrink-0 w-full sm:w-[48%] lg:w-[calc(33.333%-14px)] snap-start">
+  <div class="aspect-video rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-purple-100 transition duration-300 group/card cursor-pointer bg-purple-950">
+                <img
+                  src="images/pmr (2).jpeg"
+                  alt="Travel Fair Diskon 50% + 30% Baraya Pariwisata"
+                  class="w-full h-full object-cover group-hover/card:scale-105 transition duration-500"
+                />
+              </div>
+            </div>
+
+            <!-- Banner 3 -->
+            <div class="shrink-0 w-full sm:w-[48%] lg:w-[calc(33.333%-14px)] snap-start">
+  <div class="aspect-video rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-purple-100 transition duration-300 group/card cursor-pointer bg-purple-950">
+                <img
+                  src="images/pmr (3).jpeg"
+                  alt="Cashback Promo Rp 500rb PayLater Baraya Pariwisata"
+                  class="w-full h-full object-cover group-hover/card:scale-105 transition duration-500"
+                />
+              </div>
+            </div>
+
+            <!-- Banner 4 -->
+            <div class="shrink-0 w-full sm:w-[48%] lg:w-[calc(33.333%-14px)] snap-start">
+  <div class="aspect-video rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-purple-100 transition duration-300 group/card cursor-pointer bg-purple-950">
+                <img
+                  src="images/ikln (1).jpeg"
+                  alt="Promo Blibli Semua Ada Semua Bisa"
+                  class="w-full h-full object-cover group-hover/card:scale-105 transition duration-500"
+                />
+              </div>
+            </div>
+
+            <!-- Banner 5 -->
+           <div class="shrink-0 w-full sm:w-[48%] lg:w-[calc(33.333%-14px)] snap-start">
+  <div class="aspect-video rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-purple-100 transition duration-300 group/card cursor-pointer bg-purple-950">
+                <img
+                  src="images/ikln (2).jpeg"
+                  alt="Cashback Dahsyat 50%"
+                  class="w-full h-full object-cover group-hover/card:scale-105 transition duration-500"
+                />
+              </div>
+            </div>
+
+            <!-- Banner 6 -->
+            <div class="shrink-0 w-full sm:w-[48%] lg:w-[calc(33.333%-14px)] snap-start">
+  <div class="aspect-video rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-purple-100 transition duration-300 group/card cursor-pointer bg-purple-950">
+                <img
+                  src="images/ikln (3).jpeg"
+                  alt="Belanja Diskon Hingga 90%"
+                  class="w-full h-full object-cover group-hover/card:scale-105 transition duration-500"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Tombol Panah Kanan -->
+         <button
+  type="button"
+  onclick="geserPromo(1)"
+  aria-label="Geser Kanan"
+  class="flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white text-[#520380] shadow-md border border-purple-100 hover:bg-[#520380] hover:text-white transition absolute right-2 sm:-right-3 top-1/2 -translate-y-1/2 z-20 cursor-pointer"
+>
+  <i class="fa-solid fa-chevron-right text-[10px] sm:text-xs"></i>
+</button>
+        </div>
+      </div>
+    </section>
     <!-- =====================================================================
          BAGIAN 4: OUR RESPONSIBILITIES (Banner Sunset dengan 4 Kotak Kaca)
     ====================================================================== -->
@@ -1335,7 +1588,7 @@
       >
         <!-- 1. FOTO BACKGROUND CANDI SENJA (JERNIH & ELEGAN) -->
         <img
-          src="images/jgj1.jpg"
+          src="images/pctl (3).jpg"
           alt="Background Candi BARAYA"
           class="absolute inset-0 w-full h-full object-cover object-center opacity-80"
         />
@@ -1382,7 +1635,7 @@
               class="aspect-square rounded-xl sm:rounded-2xl overflow-hidden border border-white/25 shadow-lg bg-[#220135]"
             >
               <img
-                src="images/wisata1.jpg"
+                src="images/pctl (1).jpg"
                 alt="Perjalanan Bali"
                 class="w-full h-full object-cover hover:scale-110 transition duration-500"
               />
@@ -1391,7 +1644,7 @@
               class="aspect-square rounded-xl sm:rounded-2xl overflow-hidden border border-white/25 shadow-lg bg-[#220135]"
             >
               <img
-                src="images/drwn.jpg"
+                src="images/pctl (2).jpg"
                 alt="Wisata Jogja"
                 class="w-full h-full object-cover hover:scale-110 transition duration-500"
               />
@@ -1404,7 +1657,7 @@
               class="aspect-square rounded-xl sm:rounded-2xl overflow-hidden border border-white/25 shadow-lg bg-[#220135]"
             >
               <img
-                src="images/WISATA2.jpg"
+                src="images/pctl (3).jpg"
                 alt="Wisata Bandung"
                 class="w-full h-full object-cover hover:scale-110 transition duration-500"
               />
@@ -1452,7 +1705,7 @@
               class="aspect-square rounded-xl sm:rounded-2xl overflow-hidden border border-white/25 shadow-lg bg-[#220135]"
             >
               <img
-                src="images/WISATA3.jpg"
+                src="images/pctl (4).jpg"
                 alt="Wisata Bromo"
                 class="w-full h-full object-cover hover:scale-110 transition duration-500"
               />
@@ -1521,12 +1774,7 @@
         <div
           class="relative z-20 text-center max-w-xl mx-auto -mt-4 sm:-mt-10 px-2"
         >
-          <!-- Pill Label Kecil -->
-          <span
-            class="inline-block px-3.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-purple-200 bg-[#520380]/50 border border-purple-400/30 backdrop-blur-md mb-3 shadow"
-          >
-            Keunggulan & Galeri Perjalanan
-          </span>
+        
 
           <!-- Judul Dua Warna Seperti Referensi -->
           <h2
@@ -1566,13 +1814,123 @@
         </div>
       </div>
     </section>
+    <!-- =========================================================
+     METODE PEMBAYARAN (LOGO ASLI WEBP - GAYA CITITRANS)
+     ========================================================= -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 mt-12 mb-14">
+      <!-- Label Header -->
+      <div class="flex items-center gap-2.5 mb-5">
+        <span
+          class="w-6 h-6 rounded-full bg-gradient-to-br from-[#520380] to-[#220135] text-white flex items-center justify-center shadow-sm"
+        >
+          <i class="fa-solid fa-check text-[11px]"></i>
+        </span>
+        <span
+          class="font-bold text-white text-sm sm:text-base tracking-tight"
+          >Metode Pembayaran</span
+        >
+      </div>
+
+      <!-- Grid 9 Logo Pembayaran (3 kolom di HP, 9 kolom sejajar di PC) -->
+      <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-3">
+        <div
+          class="bg-white rounded-xl border border-gray-100 shadow-[0_6px_20px_rgba(17,1,12,0.06)] overflow-hidden flex items-center justify-center p-1 hover:-translate-y-0.5 transition"
+        >
+          <img
+            src="images/payment-visa.webp"
+            alt="VISA"
+            class="w-full h-11 sm:h-12 object-contain"
+          />
+        </div>
+
+        <div
+          class="bg-white rounded-xl border border-gray-100 shadow-[0_6px_20px_rgba(17,1,12,0.06)] overflow-hidden flex items-center justify-center p-1 hover:-translate-y-0.5 transition"
+        >
+          <img
+            src="images/payment-mastercard.webp"
+            alt="Mastercard"
+            class="w-full h-11 sm:h-12 object-contain"
+          />
+        </div>
+
+        <div
+          class="bg-white rounded-xl border border-gray-100 shadow-[0_6px_20px_rgba(17,1,12,0.06)] overflow-hidden flex items-center justify-center p-1 hover:-translate-y-0.5 transition"
+        >
+          <img
+            src="images/payment-bca-va.webp"
+            alt="BCA Virtual Account"
+            class="w-full h-11 sm:h-12 object-contain"
+          />
+        </div>
+
+        <div
+          class="bg-white rounded-xl border border-gray-100 shadow-[0_6px_20px_rgba(17,1,12,0.06)] overflow-hidden flex items-center justify-center p-1 hover:-translate-y-0.5 transition"
+        >
+          <img
+            src="images/payment-qris-black.webp"
+            alt="QRIS"
+            class="w-full h-11 sm:h-12 object-contain"
+          />
+        </div>
+
+        <div
+          class="bg-white rounded-xl border border-gray-100 shadow-[0_6px_20px_rgba(17,1,12,0.06)] overflow-hidden flex items-center justify-center p-1 hover:-translate-y-0.5 transition"
+        >
+          <img
+            src="images/payment-gopay.webp"
+            alt="GoPay"
+            class="w-full h-11 sm:h-12 object-contain"
+          />
+        </div>
+
+        <div
+          class="bg-white rounded-xl border border-gray-100 shadow-[0_6px_20px_rgba(17,1,12,0.06)] overflow-hidden flex items-center justify-center p-1 hover:-translate-y-0.5 transition"
+        >
+          <img
+            src="images/payment-mandiri.webp"
+            alt="Mandiri"
+            class="w-full h-11 sm:h-12 object-contain"
+          />
+        </div>
+
+        <div
+          class="bg-white rounded-xl border border-gray-100 shadow-[0_6px_20px_rgba(17,1,12,0.06)] overflow-hidden flex items-center justify-center p-1 hover:-translate-y-0.5 transition"
+        >
+          <img
+            src="images/payment-bni.webp"
+            alt="BNI"
+            class="w-full h-11 sm:h-12 object-contain"
+          />
+        </div>
+
+        <div
+          class="bg-white rounded-xl border border-gray-100 shadow-[0_6px_20px_rgba(17,1,12,0.06)] overflow-hidden flex items-center justify-center p-1 hover:-translate-y-0.5 transition"
+        >
+          <img
+            src="images/payment-permata.webp"
+            alt="Permata Bank"
+            class="w-full h-11 sm:h-12 object-contain"
+          />
+        </div>
+
+        <div
+          class="bg-white rounded-xl border border-gray-100 shadow-[0_6px_20px_rgba(17,1,12,0.06)] overflow-hidden flex items-center justify-center p-1 hover:-translate-y-0.5 transition"
+        >
+          <img
+            src="images/payment-astra.webp"
+            alt="AstraPay"
+            class="w-full h-11 sm:h-12 object-contain"
+          />
+        </div>
+      </div>
+    </section>
 
     <!-- =========================================================
      FOOTER PALING BAWAH (NUANSA UNGU ROYAL GELAP KE HITAM)
      ========================================================= -->
     <footer
       class="text-purple-100/80 pt-14 pb-8 border-t border-[#520380]/40"
-      style="background: linear-gradient(180deg, #1a0129 0%, #11010c 100%)"
+      style="background: linear-gradient(180deg, rgba(29, 3, 79, 0.65) 0%, #140238 100%)"
     >
       <div
         class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10"
@@ -1809,6 +2167,282 @@
     <!-- =====================================================================
          JAVASCRIPT LOGIKA INTERAKTIF
     ====================================================================== -->
+    <!-- =====================================================================
+     HALAMAN INTERAKTIF BOOKING REGULER (JADWAL & HARGA -> PILIH KURSI -> WA)
+====================================================================== -->
+    <div
+      id="halamanBookingStep"
+      class="hidden fixed inset-0 z-50 bg-gray-50 overflow-y-auto"
+    >
+      <!-- Header Atas Nuansa Ungu Gelap BARAYA -->
+      <div
+        class="sticky top-0 z-30 bg-[#1a0129] text-white px-4 sm:px-6 py-4 shadow-md flex items-center justify-between"
+      >
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="kembaliDariStepBooking()"
+            class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition"
+          >
+            <i class="fa-solid fa-arrow-left text-sm"></i>
+          </button>
+          <div>
+            <h2
+              id="judulHeaderStep"
+              class="font-bold text-base sm:text-lg leading-tight"
+            >
+              Pilih Jadwal Keberangkatan
+            </h2>
+            <p class="text-[11px] text-purple-200/80">
+              BARAYA Pariwisata &amp; Charter
+            </p>
+          </div>
+        </div>
+        <span
+          id="badgeStep"
+          class="text-[11px] font-bold px-3 py-1 rounded-full bg-purple-500/30 border border-purple-300/30 text-purple-100"
+        >
+          Langkah 1 dari 2
+        </span>
+      </div>
+
+      <!-- Bar Ringkasan Rute (Gaya Bar Kuning Cititrans dengan Warna Ungu BARAYA) -->
+      <div
+        class="bg-gradient-to-r from-[#520380] via-[#3A025B] to-[#220135] text-white px-4 sm:px-6 py-4 shadow-inner"
+      >
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+          <div>
+            <h3
+              id="ringkasanRuteText"
+              class="font-extrabold text-base sm:text-lg tracking-tight"
+            >
+              Bandung - Jakarta
+            </h3>
+            <p id="ringkasanDetailText" class="text-xs text-purple-200 mt-0.5">
+              22 Des 2026 • 1 Kursi • Hiace
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="tutupSemuaStepBooking()"
+            title="Ubah Pencarian"
+            class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center transition"
+          >
+            <i class="fa-solid fa-pen text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 1: DAFTAR JADWAL, TITIK JEMPUT-ANTAR & HARGA -->
+      <div
+        id="stepPilihJadwal"
+        class="max-w-4xl mx-auto px-4 sm:px-6 py-6 space-y-4"
+      >
+        <div id="containerDaftarJadwal" class="space-y-4"></div>
+      </div>
+
+      <!-- STEP 2: PILIH KURSI & DATA PENUMPANG -->
+      <div
+        id="stepPilihKursi"
+        class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-6"
+      >
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- KIRI: DENAH KURSI ARMADA -->
+          <div
+            class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-sm border border-gray-100 flex flex-col items-center"
+          >
+            <span
+              class="px-4 py-1.5 rounded-full bg-purple-100 text-[#3A025B] font-bold text-xs mb-5"
+            >
+              Pilih <span id="jumlahKursiWajib">1</span> Kursi Penumpang
+            </span>
+
+            <!-- Bodi Kendaraan -->
+            <div
+              class="w-56 bg-gray-50/70 border-2 border-gray-300 rounded-3xl p-4 relative shadow-inner"
+            >
+              <!-- Baris Depan (Exit + Kursi 1 + Sopir) -->
+              <div
+                class="flex items-center justify-between pb-3 mb-3 border-b border-gray-200"
+              >
+                <div class="flex items-center gap-2">
+                  <span
+                    class="bg-gray-600 text-white text-[9px] font-extrabold px-1.5 py-2 rounded tracking-widest [writing-mode:vertical-lr] rotate-180"
+                    >EXIT</span
+                  >
+                  <div id="slotKursiDepan"></div>
+                </div>
+                <!-- Ikon Sopir -->
+                <div
+                  class="w-11 h-11 rounded-xl bg-amber-400/90 border border-amber-500 text-gray-900 flex flex-col items-center justify-center shadow-xs"
+                  title="Pengemudi"
+                >
+                  <i class="fa-solid fa-dharmachakra text-base"></i>
+                  <span class="text-[8px] font-extrabold uppercase"
+                    >Driver</span
+                  >
+                </div>
+              </div>
+
+              <!-- Kabin Penumpang -->
+              <div id="gridKursiKabin" class="space-y-3"></div>
+            </div>
+
+            <!-- Legenda Warna Kursi -->
+            <div
+              class="flex items-center gap-4 mt-5 text-xs font-semibold text-gray-600"
+            >
+              <div class="flex items-center gap-1.5">
+                <span
+                  class="w-4 h-4 rounded border border-gray-300 bg-white inline-block"
+                ></span>
+                <span>Tersedia</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded bg-[#520380] inline-block"></span>
+                <span>Dipilih</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded bg-gray-300 inline-block"></span>
+                <span>Terisi</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- KANAN: RINGKASAN PERJALANAN & DATA PENUMPANG -->
+          <div
+            class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-sm border border-gray-100 space-y-5"
+          >
+            <div
+              class="flex items-center justify-between border-b border-gray-100 pb-4"
+            >
+              <div>
+                <h4
+                  id="detailArmadaKursi"
+                  class="font-extrabold text-lg text-gray-900"
+                >
+                  Hiace Executive
+                </h4>
+                <p
+                  id="detailRuteTitikKursi"
+                  class="text-xs text-gray-500 mt-0.5"
+                >
+                  Dipati Ukur → Fatmawati
+                </p>
+              </div>
+              <span
+                id="detailBadgeSeat"
+                class="text-xs font-bold text-[#520380] bg-purple-50 px-3 py-1 rounded-full"
+                >1 Seat</span
+              >
+            </div>
+
+            <!-- Timeline Jam -->
+            <div class="bg-gray-50 rounded-2xl p-4 space-y-2.5 text-xs">
+              <div class="flex items-center justify-between">
+                <span
+                  id="detailJamBerangkat"
+                  class="font-extrabold text-gray-900 text-sm"
+                  >05:00 WIB</span
+                >
+                <span id="detailDurasi" class="text-gray-400 font-medium"
+                  >3j 30m</span
+                >
+                <span
+                  id="detailJamTiba"
+                  class="font-extrabold text-gray-900 text-sm"
+                  >08:30 WIB</span
+                >
+              </div>
+              <div
+                class="flex items-center justify-between text-gray-600 font-medium"
+              >
+                <span id="detailTitikJemput">Pool Dipati Ukur</span>
+                <span id="detailTitikAntar">Pool Fatmawati</span>
+              </div>
+            </div>
+
+            <!-- Form Data Penumpang & Total Harga -->
+            <div class="space-y-3.5">
+              <div class="flex items-center justify-between">
+                <h5 class="font-bold text-gray-900 text-sm">
+                  Data Pemesan &amp; Kursi
+                </h5>
+                <span class="text-xs font-bold text-[#520380]"
+                  >Kursi: <span id="labelKursiTerpilih">-</span></span
+                >
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-gray-600 mb-1"
+                  >Nama Lengkap Penumpang*</label
+                >
+                <input
+                  type="text"
+                  id="inputNamaPenumpangStep"
+                  oninput="cekValidasiStepKursi()"
+                  placeholder="Masukkan nama lengkap"
+                  class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#520380]"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-gray-600 mb-1"
+                  >Nomor WhatsApp / HP*</label
+                >
+                <input
+                  type="tel"
+                  id="inputHpPenumpangStep"
+                  oninput="cekValidasiStepKursi()"
+                  placeholder="Contoh: 081234567890"
+                  class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#520380]"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-gray-600 mb-1"
+                  >Alamat Jemput / Antar Spesifik (Opsional)</label
+                >
+                <input
+                  type="text"
+                  id="inputAlamatSpesifik"
+                  placeholder="Misal: Jemput depan Stasiun / Hotel..."
+                  class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#520380]"
+                />
+              </div>
+            </div>
+
+            <!-- Total Harga & Tombol Lanjut WA -->
+            <div
+              class="pt-3 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              <div>
+                <p class="text-[11px] text-gray-400 font-semibold uppercase">
+                  Total Pembayaran
+                </p>
+                <p
+                  id="totalHargaStepText"
+                  class="text-xl font-extrabold text-[#3A025B]"
+                >
+                  Rp 175.000
+                </p>
+              </div>
+              <button
+                type="button"
+                id="btnLanjutBayarWA"
+                disabled
+                onclick="selesaikanKeWhatsApp()"
+                class="px-6 py-3.5 rounded-full font-bold text-sm text-white bg-gray-300 cursor-not-allowed transition flex items-center justify-center gap-2 shadow-md"
+              >
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                <span>Lanjut Pembayaran WA</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script>
       // 1. GANTI NOMOR WHATSAPP ADMIN ANDA DI SINI (Awali dengan kode negara 62)
       const NOMOR_WHATSAPP_ADMIN = "6285196440079";
@@ -1864,18 +2498,14 @@
       }
       const DAFTAR_KOTA = [
         "Bandung",
+        "Cimahi",
+        "Sumedang",
+        "Purwakarta",
         "Jakarta",
         "Bekasi",
         "Depok",
         "Bogor",
-        "Tangerang",
-        "Bandara Soekarno-Hatta",
-        "Tasikmalaya",
-        "Garut",
         "Cirebon",
-        "Sukabumi",
-        "Yogyakarta",
-        "Bali",
       ];
       const WA_ADMIN_REGULER = "6285196440079";
 
@@ -2131,6 +2761,171 @@
         tutupKalender();
       }
 
+      const TITIK_POOL_KOTA = {
+        Bandung: [
+          "Baltos",
+          "Dipatiukur",
+          "Metro Indah Mall",
+          "Pasteur",
+          "Titik Naik Buah Batu (Outlet)",
+          "Titik Naik Kopo (Outlet)",
+          "Titik Turun Buah Batu (SPBU Buah Batu)",
+          "Titik Turun Kopo (Indomaret Kopo Elok)",
+          "Virtual Outlet Cibiru",
+          "Virtual Outlet Cicaheum",
+          "Virtual Outlet Cileunyi",
+          "Virtual Outlet Ujung Berung",
+        ],
+        Cimahi: ["Cimahi"],
+        Sumedang: [
+          "Jatinangor",
+          "Virtual Outlet Indomaret 258",
+          "Virtual Outlet Indomaret Sayang",
+          "Virtual Outlet SPBU 34.453.10",
+          "Virtual Outlet Tekun.id",
+        ],
+        Purwakarta: [
+          "Purwakarta Kota",
+          "Sadang",
+          "Virtual Outlet Alfamart SPBU Cikopo",
+          "Virtual Outlet Mc Donald's",
+          "Virtual Outlet RM. Ciganea",
+        ],
+        Jakarta: [
+          "Blora",
+          "Cibubur",
+          "Fatmawati",
+          "Grogol",
+          "Jatiwaringin",
+          "Kuningan",
+          "Pasar Minggu",
+          "Virtual Outlet Halte Cawang UKI",
+          "Virtual Outlet Halte Fatmawati Citos",
+          "Virtual Outlet Halte Kalibata City",
+          "Virtual Outlet Halte Stasiun Cawang Atas",
+          "Virtual Outlet Halte TIS Pancoran",
+          "Virtual Outlet Indomaret KS. Tubun Slipi",
+          "Virtual Outlet PGC",
+        ],
+        Bekasi: [
+          "Bekasi Mega Mall",
+          "Jatiasih",
+          "Virtual Outlet Farmers Market Grand Wisata",
+          "Virtual Outlet Halte Revo Mall",
+          "Virtual Outlet Indomaret Grand Galaxy 18-19",
+          "Virtual Outlet Naga Swalayan Pekayon",
+        ],
+        Depok: ["Margonda", "Sawangan"],
+        Bogor: [
+          "Empang",
+          "Virtual Outlet Halte Alumni IPB",
+          "Virtual Outlet Halte Bellanova Sentul",
+          "Virtual Outlet Warung Jambu",
+          "Yasmin",
+        ],
+        Cirebon: [
+          "Cirebon",
+          "Virtual Outlet Polsek Kedawung",
+          "Virtual Outlet Polsek Weru",
+        ],
+      };
+
+      const HARGA_ARMADA_REGULER = {
+        Hiace: { nama: "Hiace Executive", pengali: 1, totalKursi: 8 },
+        "Medium Bus": {
+          nama: "Medium Bus Pariwisata",
+          pengali: 0.9,
+          totalKursi: 12,
+        },
+        "Big Bus": { nama: "Big Bus Executive", pengali: 0.85, totalKursi: 12 },
+      };
+
+      // Tarif dasar & durasi per pasangan kota (berlaku dua arah otomatis)
+      // Tarif dasar & durasi per pasangan kota (berlaku searah sesuai key)
+      const DATA_RUTE_KHUSUS = {
+        // 1. Rute Lokal Bandung - Cimahi - Sumedang (Bolak-balik Rp 15.000)
+        "Bandung-Cimahi": { harga: 15000, durasi: "0j 45m", jam: 0.75 },
+        "Cimahi-Bandung": { harga: 15000, durasi: "0j 45m", jam: 0.75 },
+        "Bandung-Sumedang": { harga: 15000, durasi: "1j 00m", jam: 1 },
+        "Sumedang-Bandung": { harga: 15000, durasi: "1j 00m", jam: 1 },
+        "Cimahi-Sumedang": { harga: 15000, durasi: "1j 30m", jam: 1.5 },
+        "Sumedang-Cimahi": { harga: 15000, durasi: "1j 30m", jam: 1.5 },
+
+        // 2. Rute Khusus Jakarta - Cirebon - Sumedang (Bolak-balik Rp 125.000)
+        "Jakarta-Cirebon": { harga: 125000, durasi: "3j 00m", jam: 3 },
+        "Cirebon-Jakarta": { harga: 125000, durasi: "3j 00m", jam: 3 },
+        "Jakarta-Sumedang": { harga: 125000, durasi: "3j 00m", jam: 3 },
+        "Sumedang-Jakarta": { harga: 125000, durasi: "3j 00m", jam: 3 },
+        "Cirebon-Sumedang": { harga: 125000, durasi: "1j 45m", jam: 1.75 },
+        "Sumedang-Cirebon": { harga: 125000, durasi: "1j 45m", jam: 1.75 },
+
+        // 3. Dari Bandung ke Kota Luar (Rp 114.000)
+        "Bandung-Purwakarta": { harga: 114000, durasi: "1j 30m", jam: 1.5 },
+        "Bandung-Jakarta": { harga: 114000, durasi: "2j 30m", jam: 2.5 },
+        "Bandung-Bekasi": { harga: 114000, durasi: "2j 00m", jam: 2 },
+        "Bandung-Depok": { harga: 114000, durasi: "2j 30m", jam: 2.5 },
+        "Bandung-Bogor": { harga: 114000, durasi: "3j 00m", jam: 3 },
+        "Bandung-Cirebon": { harga: 114000, durasi: "3j 00m", jam: 3 },
+
+        // 4. Sebaliknya: Dari Kota Luar ke Bandung (Rp 117.000)
+        "Purwakarta-Bandung": { harga: 117000, durasi: "1j 30m", jam: 1.5 },
+        "Jakarta-Bandung": { harga: 117000, durasi: "2j 30m", jam: 2.5 },
+        "Bekasi-Bandung": { harga: 117000, durasi: "2j 00m", jam: 2 },
+        "Depok-Bandung": { harga: 117000, durasi: "2j 30m", jam: 2.5 },
+        "Bogor-Bandung": { harga: 117000, durasi: "3j 00m", jam: 3 },
+        "Cirebon-Bandung": { harga: 117000, durasi: "3j 00m", jam: 3 },
+      };
+
+      let jadwalTerpilih = null;
+      let kursiDipilih = [];
+      let kursiSudahTerisi = [2, 6];
+
+      function formatRupiah(angka) {
+        return "Rp " + angka.toLocaleString("id-ID");
+      }
+
+      function hitungJamTiba(jamBerangkatStr, durasiJam) {
+        const [jamAwal, menitAwal] = jamBerangkatStr
+          .replace(" WIB", "")
+          .split(".")
+          .join(":")
+          .split(":")
+          .map(Number);
+        const totalMenit =
+          jamAwal * 60 + menitAwal + Math.round(durasiJam * 60);
+        const jamTiba = Math.floor((totalMenit / 60) % 24);
+        const menitTiba = totalMenit % 60;
+        const pad = (n) => String(n).padStart(2, "0");
+        return `${pad(jamTiba)}:${pad(menitTiba)} WIB`;
+      }
+
+      function ambilInfoRute(asal, tujuan, armada) {
+        const rute = DATA_RUTE_KHUSUS[`${asal}-${tujuan}`] || {
+          harga: tujuan === "Bandung" ? 117000 : 114000,
+          durasi: "2j 30m",
+          jam: 2.5,
+        };
+        const infoArmada =
+          HARGA_ARMADA_REGULER[armada] || HARGA_ARMADA_REGULER["Hiace"];
+        const hargaDasar = rute.harga;
+
+        return {
+          poolAsal: TITIK_POOL_KOTA[asal] || [
+            `Pool Utama ${asal}`,
+            `Pool Pusat ${asal}`,
+          ],
+          poolTujuan: TITIK_POOL_KOTA[tujuan] || [
+            `Pool Utama ${tujuan}`,
+            `Pool Pusat ${tujuan}`,
+          ],
+          hargaDasar,
+          hargaCoret: hargaDasar + 20000,
+          durasi: rute.durasi,
+          durasiJam: rute.jam,
+          infoArmada,
+        };
+      }
+
       function kirimBookingReguler(e) {
         e.preventDefault();
         if (
@@ -2140,39 +2935,313 @@
           alert("Silakan pilih kota Keberangkatan dan Tujuan terlebih dahulu.");
           return;
         }
+        if (stateReguler.asal === stateReguler.tujuan) {
+          alert("Kota Keberangkatan dan Tujuan tidak boleh sama.");
+          return;
+        }
+        if (!stateReguler.tglBerangkat) {
+          alert("Silakan pilih Tanggal Keberangkatan terlebih dahulu.");
+          return;
+        }
         if (stateReguler.pulangPergi && !stateReguler.tglKembali) {
           alert("Silakan pilih Tanggal Kembali terlebih dahulu.");
           return;
         }
 
+        bukaHalamanJadwal();
+      }
+
+      function bukaHalamanJadwal() {
+        const infoRute = ambilInfoRute(
+          stateReguler.asal,
+          stateReguler.tujuan,
+          stateReguler.armada,
+        );
+        const titikAsalList = infoRute.poolAsal;
+        const titikTujuanList = infoRute.poolTujuan;
+        const infoArmada = infoRute.infoArmada;
+
+        document.getElementById("ringkasanRuteText").innerText =
+          `${stateReguler.asal} - ${stateReguler.tujuan}`;
+        document.getElementById("ringkasanDetailText").innerText =
+          `${formatTanggalIndo(stateReguler.tglBerangkat)} • ${stateReguler.penumpang} Kursi • ${stateReguler.armada}${stateReguler.pulangPergi ? " (Pulang Pergi)" : ""}`;
+
+        const slotJam = [
+          { berangkat: "05:00 WIB", sisa: 6, promo: true },
+          { berangkat: "08:30 WIB", sisa: 5, promo: false },
+          { berangkat: "13:30 WIB", sisa: 7, promo: true },
+          { berangkat: "19:00 WIB", sisa: 4, promo: false },
+        ];
+
+        const container = document.getElementById("containerDaftarJadwal");
+        container.innerHTML = "";
+
+        slotJam.forEach((slot, idx) => {
+          const titikJemput = titikAsalList[idx % titikAsalList.length];
+          const titikAntar = titikTujuanList[idx % titikTujuanList.length];
+          const hargaSatuan = infoRute.hargaDasar;
+          const jamTiba = hitungJamTiba(slot.berangkat, infoRute.durasiJam);
+
+          const kartu = document.createElement("div");
+          kartu.className =
+            "bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-gray-100 hover:border-purple-300 transition";
+          kartu.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+              <div class="md:col-span-3">
+                <h4 class="font-extrabold text-gray-900 text-base sm:text-lg leading-tight">${infoArmada.nama}</h4>
+                <p class="text-xs text-gray-500 mt-1">${slot.sisa} Bangku tersedia</p>
+                ${slot.promo ? `<span class="inline-block mt-2 px-2.5 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold tracking-wide">HARGA TERBAIK</span>` : ""}
+              </div>
+
+              <div class="md:col-span-6 space-y-2">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-gray-800">
+                  <span>${titikJemput}</span>
+                  <span>${titikAntar}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full border-2 border-[#520380] bg-white"></span>
+                  <div class="flex-1 border-t-2 border-dashed border-gray-300 relative flex justify-center">
+                    <span class="w-2 h-2 rounded-full bg-[#520380] -mt-1"></span>
+                  </div>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#520380]"></span>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-extrabold text-gray-900">${slot.berangkat}</span>
+                  <span class="text-gray-400">${infoRute.durasi}</span>
+                  <span class="font-extrabold text-gray-900">${jamTiba}</span>
+                </div>
+                <div class="flex items-center gap-4 pt-1 text-[11px] text-emerald-700 font-semibold">
+                  <span><i class="fa-solid fa-rotate-left mr-1"></i>Bisa Reschedule</span>
+                  <span><i class="fa-solid fa-shield-halved mr-1"></i>Full AC &amp; Tol</span>
+                </div>
+              </div>
+
+              <div class="md:col-span-3 md:text-right border-t md:border-t-0 pt-3 md:pt-0 flex md:flex-col items-center md:items-end justify-between">
+                <div>
+                  <span class="text-[10px] text-gray-400 block">Tarif Resmi</span>
+                  <p class="font-extrabold text-lg sm:text-xl text-gray-900">${formatRupiah(hargaSatuan)}<span class="text-xs font-normal text-gray-500">/seat</span></p>
+                  ${slot.promo ? `<p class="text-xs text-gray-400 line-through">${formatRupiah(infoRute.hargaCoret)}/seat</p>` : ""}
+                </div>
+                <button type="button" onclick='pilihJadwalKeKursi(${JSON.stringify(
+                  {
+                    armadaNama: infoArmada.nama,
+                    totalKursi: infoArmada.totalKursi,
+                    titikJemput,
+                    titikAntar,
+                    berangkat: slot.berangkat,
+                    tiba: jamTiba,
+                    durasi: infoRute.durasi,
+                    hargaSatuan,
+                  },
+                )})' class="mt-0 md:mt-3 px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#520380] to-[#220135] hover:opacity-90 text-white font-bold text-xs sm:text-sm shadow transition">
+                  Select
+                </button>
+              </div>
+            </div>
+          `;
+          container.appendChild(kartu);
+        });
+
+        document.getElementById("stepPilihJadwal").classList.remove("hidden");
+        document.getElementById("stepPilihKursi").classList.add("hidden");
+        document.getElementById("judulHeaderStep").innerText =
+          "Pilih Jadwal Keberangkatan";
+        document.getElementById("badgeStep").innerText = "Langkah 1 dari 2";
+        document
+          .getElementById("halamanBookingStep")
+          .classList.remove("hidden");
+      }
+
+      function pilihJadwalKeKursi(data) {
+        jadwalTerpilih = data;
+        kursiDipilih = [];
+
+        document.getElementById("stepPilihJadwal").classList.add("hidden");
+        document.getElementById("stepPilihKursi").classList.remove("hidden");
+        document.getElementById("judulHeaderStep").innerText =
+          "Pilih Kursi & Data Penumpang";
+        document.getElementById("badgeStep").innerText = "Langkah 2 dari 2";
+
+        document.getElementById("jumlahKursiWajib").innerText =
+          stateReguler.penumpang;
+        document.getElementById("detailArmadaKursi").innerText =
+          data.armadaNama;
+        document.getElementById("detailRuteTitikKursi").innerText =
+          `${data.titikJemput} → ${data.titikAntar}`;
+        document.getElementById("detailBadgeSeat").innerText =
+          `${stateReguler.penumpang} Seat`;
+        document.getElementById("detailJamBerangkat").innerText =
+          data.berangkat;
+        document.getElementById("detailJamTiba").innerText = data.tiba;
+        document.getElementById("detailDurasi").innerText = data.durasi;
+        document.getElementById("detailTitikJemput").innerText =
+          data.titikJemput;
+        document.getElementById("detailTitikAntar").innerText = data.titikAntar;
+
+        const pengaliPP = stateReguler.pulangPergi ? 2 : 1;
+        const totalTagihan =
+          data.hargaSatuan * stateReguler.penumpang * pengaliPP;
+        document.getElementById("totalHargaStepText").innerText =
+          formatRupiah(totalTagihan);
+
+        renderDenahKursi();
+        cekValidasiStepKursi();
+      }
+
+      function renderDenahKursi() {
+        const buatTombolKursi = (nomor) => {
+          const terisi = kursiSudahTerisi.includes(nomor);
+          const dipilih = kursiDipilih.includes(nomor);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.innerText = nomor;
+          btn.disabled = terisi;
+
+          if (terisi) {
+            btn.className =
+              "w-10 h-10 rounded-xl bg-gray-300 text-gray-500 font-bold text-xs cursor-not-allowed";
+          } else if (dipilih) {
+            btn.className =
+              "w-10 h-10 rounded-xl bg-[#520380] text-white font-bold text-xs shadow-md scale-105 transition";
+          } else {
+            btn.className =
+              "w-10 h-10 rounded-xl bg-white border border-gray-300 hover:border-[#520380] text-gray-800 font-bold text-xs transition";
+          }
+
+          btn.onclick = () => togglePilihKursi(nomor);
+          return btn;
+        };
+
+        const slotDepan = document.getElementById("slotKursiDepan");
+        slotDepan.innerHTML = "";
+        slotDepan.appendChild(buatTombolKursi(1));
+
+        const kabin = document.getElementById("gridKursiKabin");
+        kabin.innerHTML = "";
+        const barisKabin = [
+          [2, 3],
+          [4, 5],
+          [6, 7, 8],
+        ];
+        barisKabin.forEach((baris) => {
+          const rowDiv = document.createElement("div");
+          rowDiv.className = "flex items-center justify-between gap-2";
+          baris.forEach((no) => rowDiv.appendChild(buatTombolKursi(no)));
+          kabin.appendChild(rowDiv);
+        });
+
+        document.getElementById("labelKursiTerpilih").innerText =
+          kursiDipilih.length > 0
+            ? kursiDipilih.sort((a, b) => a - b).join(", ")
+            : "-";
+      }
+
+      function togglePilihKursi(nomor) {
+        if (kursiDipilih.includes(nomor)) {
+          kursiDipilih = kursiDipilih.filter((n) => n !== nomor);
+        } else {
+          if (kursiDipilih.length >= stateReguler.penumpang) {
+            kursiDipilih.shift();
+          }
+          kursiDipilih.push(nomor);
+        }
+        renderDenahKursi();
+        cekValidasiStepKursi();
+      }
+
+      function cekValidasiStepKursi() {
+        const nama = document
+          .getElementById("inputNamaPenumpangStep")
+          .value.trim();
+        const hp = document.getElementById("inputHpPenumpangStep").value.trim();
+        const btn = document.getElementById("btnLanjutBayarWA");
+
+        const valid =
+          kursiDipilih.length === stateReguler.penumpang &&
+          nama.length > 1 &&
+          hp.length > 6;
+        btn.disabled = !valid;
+
+        if (valid) {
+          btn.className =
+            "px-6 py-3.5 rounded-full font-bold text-sm text-white bg-gradient-to-r from-[#520380] to-[#220135] hover:opacity-95 cursor-pointer transition flex items-center justify-center gap-2 shadow-lg";
+        } else {
+          btn.className =
+            "px-6 py-3.5 rounded-full font-bold text-sm text-white bg-gray-300 cursor-not-allowed transition flex items-center justify-center gap-2";
+        }
+      }
+
+      function kembaliDariStepBooking() {
+        const isStepKursi = !document
+          .getElementById("stepPilihKursi")
+          .classList.contains("hidden");
+        if (isStepKursi) {
+          document.getElementById("stepPilihKursi").classList.add("hidden");
+          document.getElementById("stepPilihJadwal").classList.remove("hidden");
+          document.getElementById("judulHeaderStep").innerText =
+            "Pilih Jadwal Keberangkatan";
+          document.getElementById("badgeStep").innerText = "Langkah 1 dari 2";
+        } else {
+          tutupSemuaStepBooking();
+        }
+      }
+      function tutupSemuaStepBooking() {
+        document.getElementById("halamanBookingStep").classList.add("hidden");
+      }
+      function selesaikanKeWhatsApp() {
+        const nama = document
+          .getElementById("inputNamaPenumpangStep")
+          .value.trim();
+        const hp = document.getElementById("inputHpPenumpangStep").value.trim();
+        const alamat =
+          document.getElementById("inputAlamatSpesifik").value.trim() || "-";
+        const daftarKursi = kursiDipilih.sort((a, b) => a - b).join(", ");
+        const pengaliPP = stateReguler.pulangPergi ? 2 : 1;
+        const totalTagihan =
+          jadwalTerpilih.hargaSatuan * stateReguler.penumpang * pengaliPP;
+
+        const ikonBus = String.fromCodePoint(0x1f68c);
+        const ikonMinibus = String.fromCodePoint(0x1f690);
+        const ikonArmada = jadwalTerpilih.armadaNama
+          .toLowerCase()
+          .includes("bus")
+          ? ikonBus
+          : ikonMinibus;
+
         let pesan =
-          `Halo Admin BARAYA, saya ingin booking perjalanan reguler:\n\n` +
-          `• *Layanan Armada:* ${stateReguler.armada}\n` +
-          `• *Rute:* ${stateReguler.asal} → ${stateReguler.tujuan}\n` +
-          `• *Berangkat:* ${formatTanggalIndo(stateReguler.tglBerangkat)} (${stateReguler.waktuBerangkat})\n`;
+          `Halo Admin BARAYA ${ikonBus}, saya ingin konfirmasi & pembayaran tiket reguler:\n\n` +
+          `*DATA PENUMPANG*\n` +
+          `• Nama : ${nama}\n` +
+          `• No. HP : ${hp}\n\n` +
+          `*DETAIL PERJALANAN*\n` +
+          `• Armada : ${ikonArmada} ${jadwalTerpilih.armadaNama}\n` +
+          `• Rute : ${stateReguler.asal} (${jadwalTerpilih.titikJemput}) -> ${stateReguler.tujuan} (${jadwalTerpilih.titikAntar})\n` +
+          `• Alamat Jemput/Antar : ${alamat}\n` +
+          `• Berangkat : ${formatTanggalIndo(stateReguler.tglBerangkat)} | ${jadwalTerpilih.berangkat}\n`;
 
         if (stateReguler.pulangPergi) {
-          pesan += `• *Pulang:* ${formatTanggalIndo(stateReguler.tglKembali)} (${stateReguler.waktuKembali})\n`;
+          pesan += `• Pulang : ${formatTanggalIndo(stateReguler.tglKembali)} (${stateReguler.waktuKembali})\n`;
         }
 
-        pesan += `• *Jumlah Penumpang:* ${stateReguler.penumpang} Orang\n\nMohon info ketersediaan kursi dan total biayanya. Terima kasih!`;
+        pesan +=
+          `• Nomor Kursi : Kursi ${daftarKursi} (${stateReguler.penumpang} Orang)\n\n` +
+          `*TOTAL TAGIHAN : ${formatRupiah(totalTagihan)}*\n\n` +
+          `Mohon dikirimkan *QRIS / Rekening Pembayaran* agar segera saya selesaikan. Terima kasih!`;
 
-        // 1. Buka WhatsApp
         window.open(
           `https://wa.me/${WA_ADMIN_REGULER}?text=${encodeURIComponent(pesan)}`,
           "_blank",
         );
-
-        // 2. Kosongkan & kembalikan semua isian form ke awal
+        tutupSemuaStepBooking();
         resetFormBookingReguler();
       }
 
       function resetFormBookingReguler() {
         stateReguler = {
           armada: "Hiace",
-          asal: "Pilih Keberangkatan",
-          tujuan: "Pilih Tujuan",
-          tglBerangkat: null,
+          asal: "Bandung",
+          tujuan: "Jakarta",
+          tglBerangkat: new Date(2026, 11, 22),
           waktuBerangkat: "Anytime",
           pulangPergi: false,
           tglKembali: null,
@@ -2180,52 +3249,24 @@
           penumpang: 1,
         };
 
-        const isiTeks = (daftarId, teks) => {
-          daftarId.forEach((id) => {
-            const el = document.getElementById(id);
-            if (el) el.textContent = teks;
-          });
-        };
+        document.getElementById("selectedArmada").innerText = "Hiace";
+        document.getElementById("textKotaAsal").innerText = "Bandung";
+        document.getElementById("textKotaTujuan").innerText = "Jakarta";
+        document.getElementById("displayTglBerangkat").innerText =
+          "22 Des 2026";
+        document.getElementById("displayWaktuBerangkat").innerText = "Anytime";
+        document.getElementById("displayTglKembali").innerText =
+          "Pilih Tanggal";
+        document.getElementById("displayWaktuKembali").innerText = "Anytime";
+        document.getElementById("displayPenumpang").innerText = "1 Orang";
+        document.getElementById("inputNamaPenumpangStep").value = "";
+        document.getElementById("inputHpPenumpangStep").value = "";
+        document.getElementById("inputAlamatSpesifik").value = "";
 
-        isiTeks(["selectedArmada", "textArmada", "labelArmada"], "Hiace");
-        isiTeks(
-          ["selectedAsal", "textAsal", "labelAsal"],
-          "Pilih Keberangkatan",
-        );
-        isiTeks(
-          ["selectedTujuan", "textTujuan", "labelTujuan"],
-          "Pilih Tujuan",
-        );
-        isiTeks(
-          ["selectedTglBerangkat", "textTglBerangkat", "labelTglBerangkat"],
-          "Pilih Tanggal",
-        );
-        isiTeks(
-          [
-            "selectedWaktuBerangkat",
-            "textWaktuBerangkat",
-            "labelWaktuBerangkat",
-          ],
-          "Anytime",
-        );
-        isiTeks(
-          ["selectedTglKembali", "textTglKembali", "labelTglKembali"],
-          "Pilih Tanggal",
-        );
-        isiTeks(
-          ["selectedWaktuKembali", "textWaktuKembali", "labelWaktuKembali"],
-          "Anytime",
-        );
-        isiTeks(
-          ["selectedPenumpang", "textPenumpang", "labelPenumpang"],
-          "1 Orang",
-        );
-
-        const switchPP =
-          document.getElementById("switchPulangPergi") ||
-          document.getElementById("togglePulangPergi");
+        const switchPP = document.getElementById("togglePulangPergi");
         if (switchPP && switchPP.checked) {
-          switchPP.click();
+          switchPP.checked = false;
+          cekPulangPergi();
         }
       }
 
@@ -2256,60 +3297,165 @@
           if (mobileMenu) mobileMenu.classList.add("hidden");
         }, 300);
       }
-      // Menyimpan posisi slot saat ini: [kiri, tengah, kanan]
-      let urutanKartuHero = [0, 1, 2];
+      // =========================================================
+      // LOGIKA HERO SLIDER (GAYA REFERENSI FULL-CARD SLIDE)
+      // =========================================================
+      let indeksHeroSaatIni = 0;
+      const totalHeroSlide = 3;
+      let timerHeroSlide = null;
 
-      function renderPosisiKartuHero() {
-        const jarakGeser = window.innerWidth < 640 ? 95 : 135;
+      function updateHeroSlide() {
+        const track = document.getElementById("heroSliderTrack");
+        const dots = document.querySelectorAll(".hero-dot");
+        if (!track) return;
 
-        urutanKartuHero.forEach((idKartu, slot) => {
-          const el = document.getElementById("heroCard" + idKartu);
-          const badge = el.querySelector(".badge-favorit");
-          if (!el) return;
+        track.style.transform = `translateX(-${indeksHeroSaatIni * 100}%)`;
 
-          if (slot === 0) {
-            // Posisi Kiri (Miring ke dalam)
-            el.style.zIndex = "10";
-            el.style.transform = `translateX(-${jarakGeser}px) rotateY(22deg) scale(0.84)`;
-            el.style.opacity = "0.92";
-            el.classList.remove("border-2", "border-white/60");
-            el.classList.add("border", "border-white/40");
-            if (badge) badge.classList.add("hidden");
-          } else if (slot === 1) {
-            // Posisi Tengah (Aktif & Tegak di Depan)
-            el.style.zIndex = "30";
-            el.style.transform = "translateX(0px) rotateY(0deg) scale(1)";
-            el.style.opacity = "1";
-            el.classList.remove("border", "border-white/40");
-            el.classList.add("border-2", "border-white/60");
-            if (badge) badge.classList.remove("hidden");
-          } else if (slot === 2) {
-            // Posisi Kanan (Miring ke dalam)
-            el.style.zIndex = "10";
-            el.style.transform = `translateX(${jarakGeser}px) rotateY(-22deg) scale(0.84)`;
-            el.style.opacity = "0.92";
-            el.classList.remove("border-2", "border-white/60");
-            el.classList.add("border", "border-white/40");
-            if (badge) badge.classList.add("hidden");
+        dots.forEach((dot, idx) => {
+          if (idx === indeksHeroSaatIni) {
+            dot.className =
+              "hero-dot w-5 h-1.5 rounded-full bg-purple-300 transition-all duration-300 cursor-pointer";
+          } else {
+            dot.className =
+              "hero-dot w-1.5 h-1.5 rounded-full bg-white/50 hover:bg-white transition-all duration-300 cursor-pointer";
+          }
+        });
+      }
+      function geserHeroManual(arah) {
+        indeksHeroSaatIni =
+          (indeksHeroSaatIni + arah + totalHeroSlide) % totalHeroSlide;
+        updateHeroSlide();
+        hentikanHeroSlide();
+        mulaiHeroSlide();
+      }
+      function keHeroSlide(indeks) {
+        indeksHeroSaatIni = indeks;
+        updateHeroSlide();
+        hentikanHeroSlide();
+        mulaiHeroSlide();
+      }
+
+      function mulaiHeroSlide() {
+        if (timerHeroSlide) clearInterval(timerHeroSlide);
+        timerHeroSlide = setInterval(() => {
+          indeksHeroSaatIni = (indeksHeroSaatIni + 1) % totalHeroSlide;
+          updateHeroSlide();
+        }, 4000);
+      }
+
+      function hentikanHeroSlide() {
+        if (timerHeroSlide) clearInterval(timerHeroSlide);
+      }
+
+      mulaiHeroSlide();
+      // =========================================================
+      // LOGIKA AUTO SLIDER BANNER PROMO (KIRI - KANAN OTOMATIS)
+      // =========================================================
+      let indeksBannerSaatIni = 0;
+      const totalSlideBanner = 4;
+      let timerAutoBanner = null;
+
+      function updateTampilanBanner() {
+        const track = document.getElementById("bannerSliderTrack");
+        const dots = document.querySelectorAll(".banner-dot");
+        if (!track) return;
+
+        // Geser horizontal sesuai indeks slide (0%, -100%, -200%, -300%)
+        track.style.transform = `translateX(-${indeksBannerSaatIni * 100}%)`;
+
+        // Update kapsul titik indikator aktif
+        dots.forEach((dot, idx) => {
+          if (idx === indeksBannerSaatIni) {
+            dot.className =
+              "banner-dot w-5 sm:w-6 h-1.5 sm:h-2 rounded-full bg-white transition-all duration-300";
+          } else {
+            dot.className =
+              "banner-dot w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-white/45 hover:bg-white/80 transition-all duration-300";
           }
         });
       }
 
-      function tukarPosisiKartu(idKlik) {
-        const slotKlik = urutanKartuHero.indexOf(idKlik);
-        if (slotKlik === 1) return; // Sudah di tengah
-
-        // Tukar kartu yang diklik dengan kartu yang sedang di tengah (slot 1)
-        const kartuTengahLama = urutanKartuHero[1];
-        urutanKartuHero[1] = idKlik;
-        urutanKartuHero[slotKlik] = kartuTengahLama;
-
-        renderPosisiKartuHero();
+      function geserBanner(arah) {
+        indeksBannerSaatIni =
+          (indeksBannerSaatIni + arah + totalSlideBanner) % totalSlideBanner;
+        updateTampilanBanner();
+        resetAutoSlideBanner();
       }
 
-      // Jalankan posisi awal saat halaman dimuat & saat ukuran layar berubah
-      renderPosisiKartuHero();
-      window.addEventListener("resize", renderPosisiKartuHero);
+      function keSlideBanner(indeks) {
+        indeksBannerSaatIni = indeks;
+        updateTampilanBanner();
+        resetAutoSlideBanner();
+      }
+
+      function mulaiAutoSlideBanner() {
+        if (timerAutoBanner) clearInterval(timerAutoBanner);
+        // Otomatis bergeser setiap 4 detik (4000 ms)
+        timerAutoBanner = setInterval(() => {
+          indeksBannerSaatIni = (indeksBannerSaatIni + 1) % totalSlideBanner;
+          updateTampilanBanner();
+        }, 4000);
+      }
+
+      function hentikanAutoSlideBanner() {
+        if (timerAutoBanner) clearInterval(timerAutoBanner);
+      }
+
+      function resetAutoSlideBanner() {
+        hentikanAutoSlideBanner();
+        mulaiAutoSlideBanner();
+      }
+
+      // Jalankan slider otomatis saat halaman dibuka
+      mulaiAutoSlideBanner();
+      // === AUTO-SCROLL CAROUSEL PROMO SPESIAL ===
+      let intervalPromo = null;
+      let arahPromo = 1; // 1 = geser ke kanan, -1 = balik ke kiri
+
+      function geserPromo(arah) {
+        const track = document.getElementById("promoCarouselTrack");
+        if (!track) return;
+
+        const kartuPertama = track.firstElementChild;
+        const jarakGeser = kartuPertama ? kartuPertama.offsetWidth + 20 : 380;
+        const batasKanan = track.scrollWidth - track.clientWidth - 5;
+
+        if (arah === 1 && track.scrollLeft >= batasKanan) {
+          // Jika sudah mentok kanan, balik pelan ke awal (kiri)
+          track.scrollTo({ left: 0, behavior: "smooth" });
+          arahPromo = 1;
+        } else if (arah === -1 && track.scrollLeft <= 5) {
+          // Jika sudah mentok kiri dan klik tombol kiri, lompat ke ujung kanan
+          track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
+        } else {
+          track.scrollBy({ left: arah * jarakGeser, behavior: "smooth" });
+        }
+      }
+
+      function startAutoPromo() {
+        pauseAutoPromo();
+        intervalPromo = setInterval(() => {
+          geserPromo(arahPromo);
+        }, 3500); // Otomatis geser tiap 3,5 detik
+      }
+
+      function pauseAutoPromo() {
+        if (intervalPromo) {
+          clearInterval(intervalPromo);
+          intervalPromo = null;
+        }
+      }
+
+      // Jalankan otomatis saat halaman selesai dimuat
+      window.addEventListener("DOMContentLoaded", startAutoPromo);
+
+      function geserArmada(arah) {
+        const track = document.getElementById("armadaCarouselTrack");
+        if (!track) return;
+        const kartu = track.firstElementChild;
+        const jarak = kartu ? kartu.offsetWidth + 16 : 260;
+        track.scrollBy({ left: arah * jarak, behavior: "smooth" });
+      }
     </script>
   </body>
 </html>
