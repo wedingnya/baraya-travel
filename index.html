@@ -632,7 +632,7 @@
                   </div>
                   <div
                     id="dropdownWaktuBerangkat"
-                    class="hidden absolute right-0 left-0 mt-1 bg-white rounded-xl shadow-xl border border-gray-200 z-40 p-2 space-y-1"
+                    class="hidden absolute right-0 w-44 mt-1 bg-white text-gray-800 rounded-xl shadow-xl border border-gray-200 z-40 p-2 space-y-1"
                   >
                     <div
                       onclick="pilihWaktu('berangkat', 'Anytime')"
@@ -713,7 +713,7 @@
                   </div>
                   <div
                     id="dropdownWaktuKembali"
-                    class="hidden absolute right-0 left-0 mt-1 bg-white rounded-xl shadow-xl border border-gray-200 z-40 p-2 space-y-1"
+                    class="hidden absolute right-0 w-44 mt-1 bg-white text-gray-800 rounded-xl shadow-xl border border-gray-200 z-40 p-2 space-y-1"
                   >
                     <div
                       onclick="pilihWaktu('kembali', 'Anytime')"
@@ -2035,7 +2035,7 @@
           <p class="text-xs sm:text-sm text-purple-200/75 mb-1.5">
             <i class="fa-brands fa-whatsapp text-purple-300 mr-1.5"></i>
             WhatsApp:
-            <span class="font-semibold text-white">+6285196440079</span>
+            <span class="font-semibold text-white">+6285778272236</span>
           </p>
           <p class="text-xs sm:text-sm text-purple-200/75 mb-5">
             <i class="fa-solid fa-location-dot text-purple-300 mr-1.5"></i>
@@ -2116,7 +2116,7 @@
               id="cust-name"
               required
               placeholder="Contoh: Budi Santoso"
-              class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-brand-purple"
+              class="w-full bg-white text-gray-900 placeholder-gray-400 border border-gray-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-brand-purple"
             />
           </div>
 
@@ -2129,7 +2129,7 @@
                 type="date"
                 id="cust-date"
                 required
-                class="w-full border border-gray-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-brand-purple"
+                class="w-full bg-white text-gray-900 border border-gray-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-brand-purple"
               />
             </div>
             <div>
@@ -2142,7 +2142,7 @@
                 min="1"
                 value="2"
                 required
-                class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-brand-purple"
+                class="w-full bg-white text-gray-900 border border-gray-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-brand-purple"
               />
             </div>
           </div>
@@ -2155,7 +2155,7 @@
               id="cust-notes"
               rows="2"
               placeholder="Misal: Request hotel dekat pusat kota..."
-              class="w-full border border-gray-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-brand-purple"
+              class="w-full bg-white text-gray-900 placeholder-gray-400 border border-gray-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-brand-purple"
             ></textarea>
           </div>
 
@@ -2388,7 +2388,7 @@
                   id="inputNamaPenumpangStep"
                   oninput="cekValidasiStepKursi()"
                   placeholder="Masukkan nama lengkap"
-                  class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#520380]"
+                  class="w-full bg-white text-gray-900 placeholder-gray-400 border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#520380]"
                 />
               </div>
 
@@ -2401,7 +2401,7 @@
                   id="inputHpPenumpangStep"
                   oninput="cekValidasiStepKursi()"
                   placeholder="Contoh: 081234567890"
-                  class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#520380]"
+                  class="w-full bg-white text-gray-900 placeholder-gray-400 border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#520380]"
                 />
               </div>
 
@@ -2413,7 +2413,7 @@
                   type="text"
                   id="inputAlamatSpesifik"
                   placeholder="Misal: Jemput depan Stasiun / Hotel..."
-                  class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#520380]"
+                  class="w-full bg-white text-gray-900 placeholder-gray-400 border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#520380]"
                 />
               </div>
             </div>
@@ -2449,9 +2449,148 @@
       </div>
     </div>
 
+    <!-- =====================================================================
+         POP-UP PEMBAYARAN QRIS (KHUSUS BOOKING REGULER)
+    ====================================================================== -->
+    <div
+      id="modalQrisReguler"
+      class="hidden fixed inset-0 z-[60] overflow-y-auto flex items-center justify-center p-4"
+      style="
+        background: radial-gradient(circle at 20% 20%, #2e0854 0%, #160329 55%, #0c0117 100%);
+      "
+    >
+      <div class="w-full max-w-sm mx-auto my-auto text-white relative">
+        <!-- Tombol Tutup / Batal di Pojok Atas -->
+        <div class="flex justify-end mb-2">
+          <button
+            type="button"
+            onclick="tutupModalQris()"
+            class="text-xs text-purple-200/70 hover:text-white flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-xmark"></i>
+            <span>Batal</span>
+          </button>
+        </div>
+
+        <!-- TAMPILAN 1: MENUNGGU PEMBAYARAN QRIS -->
+        <div id="qrisTampilanMenunggu">
+          <!-- Header: Judul, Nominal Harga & Ikon Jam Merah -->
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <div>
+              <p class="text-xl sm:text-2xl font-extrabold leading-tight tracking-tight">
+                Menunggu pembayaran
+              </p>
+              <p
+                id="qrisNominalText"
+                class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5 tracking-tight"
+              >
+                Rp 114.000
+              </p>
+            </div>
+            <!-- Lingkaran Ikon Jam Merah -->
+            <div
+              class="w-12 h-12 rounded-full bg-[#f05d5e] text-[#1a032e] flex items-center justify-center shrink-0 shadow-lg mt-1"
+            >
+              <i class="fa-regular fa-clock text-2xl font-bold"></i>
+            </div>
+          </div>
+
+          <!-- Tanggal Jatuh Tempo (Otomatis Hari Ini WIB) -->
+          <p class="text-xs sm:text-sm font-bold text-white/90 mb-5">
+            Terjatuh pada
+            <span id="qrisTanggalHariIni" class="text-[#f05d5e] ml-1"
+              >27 Des 2026</span
+            >
+          </p>
+
+          <!-- Kartu Abu-Abu Gelap Tempat QRIS -->
+          <div
+            class="bg-[#3d3745]/95 rounded-[28px] p-5 sm:p-6 shadow-2xl border border-white/10"
+          >
+            <!-- Badge Logo QRIS Kiri Atas -->
+            <div class="mb-4">
+              <span
+                class="inline-flex items-center gap-1 bg-white text-gray-900 font-black text-xs px-2.5 py-1 rounded-md tracking-wider shadow-xs"
+              >
+                <i class="fa-solid fa-qrcode text-[#520380]"></i> QRIS
+              </span>
+            </div>
+
+            <!-- Kotak Putih Tempat Gambar QRIS GoPay Merchant -->
+            <div
+              class="bg-white rounded-2xl p-3.5 aspect-square w-full max-w-[240px] mx-auto flex items-center justify-center shadow-inner overflow-hidden"
+            >
+              <img
+                id="gambarQrisMerchant"
+                src="images/qrpy.jpg"
+                alt="QRIS Pembayaran BARAYA"
+                class="w-full h-full object-contain"
+              />
+            </div>
+
+            <!-- Timer Hitung Mundur -->
+            <p class="text-center text-xs sm:text-sm font-bold text-white mt-5 mb-4">
+              Kode ini berlaku selama
+              <span id="qrisCountdownText" class="text-[#f05d5e] font-extrabold ml-1"
+                >59:49</span
+              >
+            </p>
+
+            <!-- Tombol Hijau Simpan Kode QR -->
+            <button
+              type="button"
+              onclick="simpanGambarQris()"
+              class="w-full py-3.5 rounded-2xl bg-[#66b821] hover:bg-[#5aa61b] active:scale-98 text-white font-bold text-sm sm:text-base shadow-lg transition cursor-pointer flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-download"></i>
+              <span>Simpan kode QR</span>
+            </button>
+
+            <!-- Tombol Konfirmasi Setelah Scan & Bayar -->
+            <button
+              type="button"
+              onclick="prosesKonfirmasiPembayaranQris()"
+              class="w-full mt-3 py-3 rounded-2xl bg-gradient-to-r from-[#9303C5] to-[#520380] hover:opacity-95 text-white font-bold text-xs sm:text-sm border border-white/20 shadow-md transition cursor-pointer"
+            >
+              Saya Sudah Bayar &amp; Konfirmasi Admin
+            </button>
+          </div>
+        </div>
+
+        <!-- TAMPILAN 2: PEMBAYARAN SUKSES -> REDIRECT KE WA -->
+        <div
+          id="qrisTampilanSukses"
+          class="hidden bg-[#241236] rounded-[28px] p-7 text-center border border-purple-400/30 shadow-2xl space-y-4"
+        >
+          <div
+            class="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-400 text-emerald-400 flex items-center justify-center mx-auto text-3xl animate-bounce"
+          >
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <h3 class="text-xl font-extrabold text-white">
+            Pembayaran Berhasil!
+          </h3>
+          <p class="text-xs text-purple-200/85 leading-relaxed">
+            Terima kasih! Mengarahkan Anda ke WhatsApp Admin BARAYA untuk
+            mengirim bukti pembayaran &amp; penerbitan e-tiket...
+          </p>
+          <div class="pt-2">
+            <button
+              type="button"
+              onclick="kirimDataQrisKeWhatsApp()"
+              class="w-full py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+            >
+              <i class="fa-brands fa-whatsapp text-base"></i>
+              <span>Buka WhatsApp Sekarang</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script>
       // 1. GANTI NOMOR WHATSAPP ADMIN ANDA DI SINI (Awali dengan kode negara 62)
-      const NOMOR_WHATSAPP_ADMIN = "6285196440079";
+      const NOMOR_WHATSAPP_ADMIN = "6285778272236";
 
       // 2. Toggle Menu Mobile
       const mobileBtn = document.getElementById("mobile-menu-btn");
@@ -2513,7 +2652,7 @@
         "Bogor",
         "Cirebon",
       ];
-      const WA_ADMIN_REGULER = "6285196440079";
+      const WA_ADMIN_REGULER = "6285778272236";
 
       let stateReguler = {
         armada: "Hiace",
@@ -3194,7 +3333,101 @@
       function tutupSemuaStepBooking() {
         document.getElementById("halamanBookingStep").classList.add("hidden");
       }
+      let timerQrisInterval = null;
+      let timerRedirectWa = null;
+
+      function ambilTanggalHariIniWIB() {
+        const sekarangWIB = new Date(
+          new Date().toLocaleString("en-US", { timeZone: "Asia/Jakarta" }),
+        );
+        return `${sekarangWIB.getDate()} ${NAMA_BULAN_SINGKAT[sekarangWIB.getMonth()]} ${sekarangWIB.getFullYear()}`;
+      }
+
       function selesaikanKeWhatsApp() {
+        const pengaliPP = stateReguler.pulangPergi ? 2 : 1;
+        const totalTagihan =
+          jadwalTerpilih.hargaSatuan * stateReguler.penumpang * pengaliPP;
+
+        // Isi otomatis Nominal & Tanggal Hari Ini (WIB)
+        document.getElementById("qrisNominalText").innerText =
+          formatRupiah(totalTagihan);
+        document.getElementById("qrisTanggalHariIni").innerText =
+          ambilTanggalHariIniWIB();
+
+        // Reset tampilan pop-up ke layar scan QRIS
+        document
+          .getElementById("qrisTampilanMenunggu")
+          .classList.remove("hidden");
+        document.getElementById("qrisTampilanSukses").classList.add("hidden");
+        document.getElementById("modalQrisReguler").classList.remove("hidden");
+
+        // Mulai hitung mundur 1 menit (dari 59:49 detik -> 00:00)
+        mulaiCountdownQris();
+      }
+
+      function mulaiCountdownQris() {
+        if (timerQrisInterval) clearInterval(timerQrisInterval);
+        // 59 detik + 49/100 detik (tampil 59:49 lalu mundur per detik ke 00:00)
+        let sisaDetik = 59;
+        let subDetik = 49;
+        const elTimer = document.getElementById("qrisCountdownText");
+        elTimer.innerText = "59:49";
+
+        timerQrisInterval = setInterval(() => {
+          subDetik -= 13;
+          if (subDetik < 0) {
+            subDetik += 60;
+            sisaDetik -= 1;
+          }
+
+          if (sisaDetik < 0) {
+            clearInterval(timerQrisInterval);
+            elTimer.innerText = "00:00";
+            alert(
+              "Waktu pembayaran QRIS (1 menit) telah habis. Silakan klik tombol pembayaran kembali untuk membuat kode baru.",
+            );
+            tutupModalQris();
+            return;
+          }
+
+          const pad = (n) => String(n).padStart(2, "0");
+          elTimer.innerText = `${pad(sisaDetik)}:${pad(subDetik)}`;
+        }, 220);
+      }
+
+      function tutupModalQris() {
+        if (timerQrisInterval) clearInterval(timerQrisInterval);
+        if (timerRedirectWa) clearTimeout(timerRedirectWa);
+        document.getElementById("modalQrisReguler").classList.add("hidden");
+      }
+
+      function simpanGambarQris() {
+        const img = document.getElementById("gambarQrisMerchant");
+        const link = document.createElement("a");
+        link.href = img.src;
+        link.download = "QRIS-BARAYA-Pariwisata.jpg";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      function prosesKonfirmasiPembayaranQris() {
+        if (timerQrisInterval) clearInterval(timerQrisInterval);
+        document
+          .getElementById("qrisTampilanMenunggu")
+          .classList.add("hidden");
+        document
+          .getElementById("qrisTampilanSukses")
+          .classList.remove("hidden");
+
+        // Otomatis buka WhatsApp setelah 1,8 detik menampilkan "Pembayaran Berhasil"
+        timerRedirectWa = setTimeout(() => {
+          kirimDataQrisKeWhatsApp();
+        }, 1800);
+      }
+
+      function kirimDataQrisKeWhatsApp() {
+        if (timerRedirectWa) clearTimeout(timerRedirectWa);
         const nama = document
           .getElementById("inputNamaPenumpangStep")
           .value.trim();
@@ -3215,7 +3448,7 @@
           : ikonMinibus;
 
         let pesan =
-          `Halo Admin BARAYA ${ikonBus}, saya ingin konfirmasi & pembayaran tiket reguler:\n\n` +
+          `Halo Admin BARAYA ${ikonBus}, saya sudah melakukan pembayaran tiket reguler via *QRIS*:\n\n` +
           `*DATA PENUMPANG*\n` +
           `• Nama : ${nama}\n` +
           `• No. HP : ${hp}\n\n` +
@@ -3231,13 +3464,15 @@
 
         pesan +=
           `• Nomor Kursi : Kursi ${daftarKursi} (${stateReguler.penumpang} Orang)\n\n` +
-          `*TOTAL TAGIHAN : ${formatRupiah(totalTagihan)}*\n\n` +
-          `Mohon dikirimkan *QRIS / Rekening Pembayaran* agar segera saya selesaikan. Terima kasih!`;
+          `*TOTAL DIBAYAR (QRIS) : ${formatRupiah(totalTagihan)}*\n` +
+          `• Tanggal Transaksi : ${ambilTanggalHariIniWIB()}\n\n` +
+          `Berikut saya lampirkan bukti pembayaran QRIS-nya. Mohon konfirmasi e-tiket saya. Terima kasih!`;
 
         window.open(
           `https://wa.me/${WA_ADMIN_REGULER}?text=${encodeURIComponent(pesan)}`,
           "_blank",
         );
+        tutupModalQris();
         tutupSemuaStepBooking();
         resetFormBookingReguler();
       }
